@@ -2,7 +2,8 @@
 window.WS = (function () {
   // URL akar situs (folder induk dari js/), dihitung dari lokasi berkas ini agar halaman di subfolder tetap benar
   var ROOT = (function () {
-    var s = document.currentScript && document.currentScript.src;
+    var el = document.currentScript || document.querySelector('script[src*="js/common.js"]');
+    var s = el && el.src;
     return s ? s.replace(/js\/[^\/?#]*([?#].*)?$/, "") : "";
   })();
   function url(p) { return /^([a-z]+:)?\/\//i.test(p) || p.charAt(0) === "/" ? p : ROOT + p; }
