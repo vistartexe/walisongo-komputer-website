@@ -1,7 +1,7 @@
 # Walisongo Komputer v2 — Sistem Pakar Rekomendasi Spesifikasi Komputer
 
 ## 1. Cara menjalankan (XAMPP / Laragon)
-1. Import `db/walisongo-komputer.sql`, lalu `db/upgrade_v2.sql`, lalu **`db/upgrade_v3_api.sql`** (kolom tambahan untuk data API) lewat phpMyAdmin.
+1. Import **satu file** `db/walisongo-komputer.sql` lewat phpMyAdmin (sudah berisi struktur + data awal; aman diimpor ulang karena tabel lama dihapus dulu). Untuk **hosting** (mis. InfinityFree) gunakan `db/hosting-walisongo-komputer.sql` — sama persis tetapi tanpa `CREATE DATABASE`/`USE`.
 2. Sesuaikan `config/database.php` bila perlu (host, user, password).
 3. **Ambil data komponen dari API** (terminal di folder proyek, butuh internet):
    `php db/sync_parts.php`
@@ -16,25 +16,22 @@
 |---|---|
 | **Basis pengetahuan** | Tabel `beban_kerja` (syarat min. VRAM/RAM/SSD), `aturan_alokasi` (% budget per kategori), `aturan_prioritas` (pengali bobot), `komponen` (fakta: harga, skor, socket, tipe RAM, watt, kapasitas), `aturan_rakitan` (paket pakar toko) |
 | **Mesin inferensi** | `lib/ExpertSystem.php` — forward chaining: fakta pengguna → bobot kategori (R1–R4) → pilih part berurutan CPU→Motherboard→GPU→RAM→Storage→Cooler→Casing→PSU, tiap pilihan memicu aturan kompatibilitas → verifikasi → koreksi bila melebihi budget |
-| **Antarmuka** | `recommendation.html` + `recommendation-2..6.html` (kuesioner 6 halaman dengan progress bar), `result.html`, `catalog.html`, `database.html` + `database-<kategori>.html` |
+| **Antarmuka** | `recommendation/recommendation.html` + `recommendation/recommendation-2..6.html` (kuesioner 6 halaman dengan progress bar), `result.html`, `catalog.html`, `db-comps/database.html` + `db-comps/database-<kategori>.html` |
 | **Penjelasan (explanation)** | Alasan per part, daftar cek kompatibilitas, dan "jejak penalaran" di halaman hasil |
 
 Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form factor motherboard–casing, kapasitas cooler ≥ TDP CPU, PSU ≥ 1,25× beban (aman ≥ 1,4×), peringatan bottleneck CPU–GPU, dan iGPU bila tanpa VGA.
 
 ## 3. Fitur baru / revisi
-- **Koneksi database** (PDO) + 7 endpoint di `api/`: `recommend`, `result`, `validate`, `feedback`, `parts`, `gpu`.
+- **Koneksi database** (PDO) + endpoint di `api/`: `recommend`, `result`, `validate`, `parts`, `meta`, `featured`.
 - **Form rekomendasi hidup**: ringkasan pilihan real-time, tombol "Pilih Semua", **input budget spesifik** (mengganti rentang), validasi.
 - **Halaman hasil dinamis**: rekomendasi utama + 2 alternatif (Hemat & Performa Tinggi) yang bisa "Jadikan Utama", **tukar komponen per satuan** dengan validasi kompatibilitas ulang di server, paket pakar toko dari `aturan_rakitan`, pesan via WhatsApp, cetak/simpan PDF.
 - **Riwayat & tautan berbagi**: setiap hasil disimpan dengan kode 8 karakter (`result.html?k=KODE`).
-- **Umpan balik pengguna** (`feedback_rekomendasi`) — bahan evaluasi kepuasan untuk bab pengujian.
 - **Katalog dari database** (sebelumnya array statis) — 49 komponen siap pakai.
-- **Database GPU** (`gpu-dataset.html`): cari/filter dataset berdasarkan produsen, VRAM, tahun; data dataset ikut tampil pada alasan rekomendasi GPU.
 - Perbaikan kecil: path favicon relatif, harga coret/diskon palsu dihapus (tidak ada data diskon), link `Konsultasi WhatsApp` di form kini berfungsi.
 
 ## 4. Hal yang perlu Anda ketahui
 - **Harga & skor komponen adalah data contoh.** Sesuaikan harga di tabel `komponen` dengan harga toko. Kolom `skor_gaming` / `skor_kreator` (0–100) adalah penilaian relatif buatan peneliti — sebaiknya dijustifikasi dengan benchmark (mis. PassMark/Blender Open Data) di laporan.
-- **Dataset GPU berkualitas campur**: 3.056 baris → 2.733 unik; kolom `memType` dan `gpuChip` banyak yang salah (mis. RTX 4060 tercatat chip "TU102", RTX 5090 bermemori "HBM2e") sehingga **tidak diimpor**. `memBusWidth` kosong pada ~94% baris. Dataset dipakai hanya sebagai pengayaan info, bukan penentu keputusan.
-- **Belum diuji dengan PHP/MySQL sungguhan** (lingkungan pembuatan tidak memiliki keduanya). Yang sudah diverifikasi: sintaks JS, struktur SQL & jumlah kolom seed, pencocokan 7 GPU ke dataset, dan logika pemilihan lewat port Python (`db/uji_simulasi_engine.py`, 10 skenario: semua lolos aturan kompatibilitas). Mohon uji alur penuh di komputer Anda; jika ada error, lihat log Apache (`error.log`).
+- **Belum diuji dengan PHP/MySQL sungguhan** (lingkungan pembuatan tidak memiliki keduanya). Mohon uji alur penuh di komputer Anda; jika ada error, lihat log Apache (`error.log`).
 - Budget sangat kecil (mis. gaming < Rp 5 juta untuk 8 part) tidak mungkin dipenuhi; sistem tetap menampilkan konfigurasi minimum dengan penanda "melebihi budget".
 - Bila hanya memilih sebagian komponen (mode upgrade), sistem tidak mengetahui part lama Anda sehingga tidak bisa memeriksa kompatibilitas dengannya.
 - Belum ada panel admin untuk CRUD komponen — saat ini ubah data lewat phpMyAdmin. Ini kandidat pengembangan berikutnya.
@@ -45,7 +42,7 @@ Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form fact
 - **Yang diturunkan oleh normalizer** (tidak ada di API): socket CPU (dari nama model), tipe RAM motherboard (dari nama/socket), TDP & skor GPU (tabel chipset di `PartsNormalizer::GPU`), kapasitas pendingin cooler, skor 0–100 tiap komponen. Bila tidak bisa dipastikan, baris tetap tampil di Database tetapi tidak dipakai mesin pakar (`utama = 0`). Mesin hanya memakai varian termurah per model.
 - **Harga**: USD × kurs `usd_idr` × `price_factor`, dibulatkan. Harga di dataset bersifat acuan, bukan harga toko; atur kurs/faktor di `config/parts_api.php`.
 - **Gambar**: seluruh komponen memakai **ilustrasi per kategori** (`assets/parts/*.svg`); foto produk dari API tidak dipakai.
-- **Endpoint baru**: `api/meta.php` (kategori, jumlah, harga mulai), `api/parts.php` (pencarian + filter + paginasi + facet), `api/featured.php` (beranda). `api/gpu.php` dan `gpu-dataset.html` dihapus (digantikan `database-gpu.html`).
+- **Endpoint baru**: `api/meta.php` (kategori, jumlah, harga mulai), `api/parts.php` (pencarian + filter + paginasi + facet), `api/featured.php` (beranda). Halaman GPU lama digantikan `db-comps/database-gpu.html`.
 - **Navigasi**: Beranda · Rekomendasi · Katalog · Database (dropdown 8 kategori) · Kontak.
 - **Tema**: `css/theme.css` (dimuat setelah `css/style.css`).
 
@@ -56,3 +53,10 @@ Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form fact
 - **Navbar "Rekomendasi"** membuka `recommendation.html?reset=1` yang mereset kuesioner; tombol "Ingin Ubah Komponen / Budget" di halaman hasil mempertahankan jawaban.
 - **Katalog**: tombol "Tambah ke Daftar" + tombol melayang "Daftar Pilihan" (pop-up daftar komponen, total estimasi, dan tombol konsultasi ke admin via WhatsApp). Daftar disimpan di `localStorage` peramban.
 - Dataset GPU lama (`dataset/gpu_specs_*.csv`) dihapus karena tidak dipakai; cache API tetap di `dataset/api_cache/`.
+
+## 7. Perubahan v5: perapian
+- **Struktur folder**: halaman Database kini di `db-comps/` (`database.html`, `database-<kategori>.html`) dan kuesioner di `recommendation/` (`recommendation.html`, `recommendation-2..6.html`). `index`, `catalog`, `contact`, `result` tetap di akar. Path CSS/JS/gambar/API dihitung relatif; JavaScript memakai `WS.url()` (di `js/common.js`) sehingga tetap benar di subfolder maupun hosting.
+- **SQL disatukan**: `db/walisongo-komputer.sql` (lokal) dan `db/hosting-walisongo-komputer.sql` (hosting). File `upgrade_v2.sql` dan `upgrade_v3_api.sql` dihapus.
+- **Dihapus karena tidak dipakai**: fitur umpan balik (`api/feedback.php`, tabel `feedback_rekomendasi`), tabel `gpu_dataset`, kolom `dataset_nama`, `image_url`, `grup`, `db/uji_simulasi_engine.py`, `assets/favicon.png`. Tombol "Salin Kode Rekomendasi" di bagian bawah `result.html` kini benar-benar menyalin kode.
+- Logo navbar diperbesar (62px → 72px) dan kata "Semarang" dihapus dari footer.
+- **Hosting tanpa terminal**: `db/sync_web.php` menjalankan sinkronisasi (dari cache `dataset/api_cache/`) lewat browser; ganti `$KUNCI`, panggil per kategori (`?key=...&only=CPU`), lalu **hapus file ini dari hosting**.

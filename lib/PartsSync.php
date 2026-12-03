@@ -96,14 +96,14 @@ class PartsSync
             foreach (array_keys($all) as $kat) { $db->prepare("DELETE FROM komponen WHERE sumber = 'api' AND kategori = ?")->execute([$kat]); }
             $st = $db->prepare('INSERT INTO komponen (kode_part, kategori, label_peran, brand, nama_part, spesifikasi_singkat, harga, socket, tipe_ram,
                 watt_tdp, stok_status, skor_gaming, skor_kreator, kapasitas, form_factor, igpu, garansi, popularitas, sumber, produsen, varian,
-                spek_json, image_url, utama, grup) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+                spek_json, utama) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
             foreach ($all as $kat => $rows) {
                 foreach ($rows as $r) {
                     $st->execute([$r['kode'], $kat, $role[$kat], mb_substr($r['brand'], 0, 40), mb_substr($r['nama'], 0, 200), mb_substr($r['spesifikasi'], 0, 300),
                         $r['harga'], $r['socket'], $r['tipe_ram'], $r['watt_tdp'], 'Stok Tersedia', $r['skor_gaming'], $r['skor_kreator'], $r['kapasitas'],
                         $r['form_factor'], $r['igpu'], 'Sesuai distributor', $r['popularitas'], 'api', mb_substr((string)$r['produsen'], 0, 40),
                         $r['varian'] !== null ? mb_substr((string)$r['varian'], 0, 40) : null, json_encode($r['spek'], JSON_UNESCAPED_UNICODE),
-                        $r['image_url'], $r['utama'], mb_substr((string)$r['grup'], 0, 120)]);
+                        $r['utama']]);
                 }
             }
             // data contoh lama dinonaktifkan bila kategori sudah terisi dari API

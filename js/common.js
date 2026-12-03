@@ -1,8 +1,15 @@
 /* Helper bersama: format rupiah, escape HTML, panggilan API, gambar komponen, toast. */
 window.WS = (function () {
+  // URL akar situs (folder induk dari js/), dihitung dari lokasi berkas ini agar halaman di subfolder tetap benar
+  var ROOT = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/js\/[^\/?#]*([?#].*)?$/, "") : "";
+  })();
+  function url(p) { return /^([a-z]+:)?\/\//i.test(p) || p.charAt(0) === "/" ? p : ROOT + p; }
+
   var FALLBACK = {
-    cpu: "assets/parts/cpu.svg", gpu: "assets/parts/gpu.svg", ram: "assets/parts/ram.svg", motherboard: "assets/parts/motherboard.svg",
-    storage: "assets/parts/storage.svg", psu: "assets/parts/psu.svg", cooler: "assets/parts/cooler.svg", casing: "assets/parts/casing.svg"
+    cpu: url("assets/parts/cpu.svg"), gpu: url("assets/parts/gpu.svg"), ram: url("assets/parts/ram.svg"), motherboard: url("assets/parts/motherboard.svg"),
+    storage: url("assets/parts/storage.svg"), psu: url("assets/parts/psu.svg"), cooler: url("assets/parts/cooler.svg"), casing: url("assets/parts/casing.svg")
   };
 
   function rp(n) { return "Rp " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -19,11 +26,11 @@ window.WS = (function () {
   }
 
   // fetch JSON; melempar Error dengan pesan dari server bila gagal
-  function api(url, body) {
+  function api(u, body) {
     var opt = body === undefined ? {} : {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
     };
-    return fetch(url, opt).then(function (r) {
+    return fetch(url(u), opt).then(function (r) {
       return r.text().then(function (txt) {
         var d;
         try { d = JSON.parse(txt); } catch (e) {
@@ -72,5 +79,5 @@ window.WS = (function () {
     timer = setTimeout(function () { t.className = "ws-toast"; }, 4200);
   }
 
-  return { rp: rp, rpShort: rpShort, esc: esc, api: api, meta: meta, qs: qs, debounce: debounce, img: img, imgByItem: imgByItem, toast: toast, FALLBACK: FALLBACK };
+  return { root: ROOT, url: url, rp: rp, rpShort: rpShort, esc: esc, api: api, meta: meta, qs: qs, debounce: debounce, img: img, imgByItem: imgByItem, toast: toast, FALLBACK: FALLBACK };
 })();

@@ -8,7 +8,6 @@ require_once __DIR__ . '/PartsCatalog.php';
  *   aturan_alokasi   -> % budget per kategori untuk tiap beban kerja
  *   aturan_prioritas -> pengali bobot per prioritas pengguna
  *   komponen         -> fakta komponen (harga, skor, socket, tipe RAM, watt, dst)
- *   gpu_dataset      -> data spesifikasi GPU (pengayaan informasi)
  *   aturan_rakitan   -> aturan pakar (paket konfigurasi rekomendasi)
  *
  * Alur forward chaining: fakta pengguna -> bobot kategori -> pilih part berurutan

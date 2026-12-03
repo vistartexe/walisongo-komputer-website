@@ -183,7 +183,7 @@
     btn.classList.add("is-disabled"); btn.textContent = "Sistem pakar sedang menganalisis…";
     WS.api("api/recommend.php", payload).then(function (d) {
       S.done[6] = true; save();
-      location.href = "result.html?k=" + encodeURIComponent(d.token);
+      location.href = WS.url("result.html?k=" + encodeURIComponent(d.token));
     }).catch(function (err) {
       WS.toast(err.message, true);
       btn.innerHTML = old; btn.classList.remove("is-disabled");
@@ -245,7 +245,7 @@
       if (kode.length < 6) { fail("Kode rekomendasi terdiri dari 8 karakter huruf/angka. Periksa kembali kode Anda."); return; }
       err.hidden = true;
       WS.api("api/result.php?k=" + encodeURIComponent(kode)).then(function () {
-        location.href = "result.html?k=" + encodeURIComponent(kode);
+        location.href = WS.url("result.html?k=" + encodeURIComponent(kode));
       }).catch(function () { fail("Kode \u201C" + kode + "\u201D tidak ditemukan. Pastikan kode sudah benar."); });
     });
   }
@@ -264,7 +264,7 @@
   try { var m = sessionStorage.getItem("ws_rec_msg"); if (m) { sessionStorage.removeItem("ws_rec_msg"); setTimeout(function () { WS.toast(m, true); }, 300); } } catch (e) {}
 
   var back = $("#wzBack");
-  if (back) { back.setAttribute("href", cur > 1 ? STEPS[cur - 2].file : "index.html"); }
+  if (back) { back.setAttribute("href", cur > 1 ? STEPS[cur - 2].file : WS.url("index.html")); }
   applyToForm(); partCount(); fillPartMeta(); loadMinCost(); updateBudgetUi(); renderSummary();
   showError(valid(cur)); renderProgress();
 })();

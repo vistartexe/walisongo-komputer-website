@@ -2960,53 +2960,12 @@ button.hs-soft {
   color: #6b756f;
 }
 
-/* LOKASI */
 
-.bk-loc {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  background: #e3efe8;
-  border: 1px solid #d3e8da;
-  border-radius: 18px;
-  padding: 22px 26px;
-  margin-top: 36px;
-}
 
-.bk-loc > .pd-ic {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--g900);
-  color: #fff;
-}
 
-.bk-loc div {
-  flex: 1;
-}
 
-.bk-loc b {
-  font-size: 15.5px;
-  color: #12361f;
-  font-weight: 600;
-}
 
-.bk-loc p {
-  font-size: 13px;
-}
 
-.bk-loc .btn {
-  background: #fff;
-  color: var(--g900);
-  font-size: 12.5px;
-  padding: 11px 18px;
-  border-radius: 8px;
-  white-space: nowrap;
-}
-
-.bk-loc .btn:hover {
-  background: #f4fbf7;
-}
 
 @media (max-width: 1000px) {
   .kt-grid,
@@ -3022,9 +2981,6 @@ button.hs-soft {
     flex-wrap: wrap;
   }
 
-  .bk-loc {
-    flex-wrap: wrap;
-  }
 
   .kt-hero h1,
   .bk-hero h1 {
@@ -3072,10 +3028,6 @@ button.hs-soft {
     padding: 22px 18px;
   }
 
-  .bk-loc .btn {
-    width: 100%;
-    justify-content: center;
-  }
 
   header .btn {
     padding: 10px 14px;

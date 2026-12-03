@@ -1,4 +1,4 @@
-/* Halaman Database: overview (database.html) dan tabel per kategori (database-<kategori>.html), data dari API. */
+/* Halaman Database: overview (db-comps/database.html) dan tabel per kategori (database-<kategori>.html), data dari API. */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var slug = document.body.getAttribute("data-cat");
