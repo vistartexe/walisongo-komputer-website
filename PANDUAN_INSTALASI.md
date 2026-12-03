@@ -1,21 +1,22 @@
 # Walisongo Komputer v2 — Sistem Pakar Rekomendasi Spesifikasi Komputer
 
 ## 1. Cara menjalankan (XAMPP / Laragon)
-1. Salin folder proyek ke `htdocs` (mis. `C:\xampp\htdocs\walisongo-komputer-website`). Nyalakan **Apache** dan **MySQL**.
-2. Buka phpMyAdmin, impor **berurutan**: `db/walisongo-komputer.sql` lalu `db/upgrade_v2.sql`.
-3. Isi tabel `gpu_dataset` dari CSV (XAMPP Shell / terminal di folder proyek):
-   `php db/impSxort_gpu_dataset.php` (default memakai `dataset/gpu_specs_v7.csv`).
-4. Jika MySQL Anda memakai password, ubah `config/database.php` (atau set env `WS_DB_PASS`).
-5. Buka `http://localhost/walisongo-komputer-website/`. **Jangan** buka lewat `file://` karena API butuh PHP.
-
-Kebutuhan: PHP 7.1+ (ekstensi `pdo_mysql`), MySQL 5.7+ / MariaDB 10.3+.
+1. Import `db/walisongo-komputer.sql`, lalu `db/upgrade_v2.sql`, lalu **`db/upgrade_v3_api.sql`** (kolom tambahan untuk data API) lewat phpMyAdmin.
+2. Sesuaikan `config/database.php` bila perlu (host, user, password).
+3. **Ambil data komponen dari API** (terminal di folder proyek, butuh internet):
+   `php db/sync_parts.php`
+   - Sumber: PC Part Dataset (JSON terbuka, lewat jsDelivr, tanpa API key) — diatur di `config/parts_api.php` (URL, kurs USD→IDR `usd_idr`, pembulatan harga).
+   - Hasil unduhan disimpan di `dataset/api_cache/`; bila internet mati, `php db/sync_parts.php --offline` memakai cache itu.
+   - Opsi lain: `--only=CPU,GPU`. Jalankan ulang kapan saja (atau jadwalkan) untuk memperbarui data.
+   - Ringkasan per kategori ditampilkan di akhir: jumlah rekaman API, tersimpan, ber-harga, dan dipakai mesin pakar. Bila ada kategori 0, cek pesan `gagal:` / `format tidak dikenali:` di atasnya.
+4. Buka lewat server PHP (mis. `http://localhost/walisongo-komputer-website/`). Jangan buka file HTML langsung (file://).
 
 ## 2. Arsitektur sistem pakar
 | Komponen sistem pakar | Implementasi |
 |---|---|
-| **Basis pengetahuan** | Tabel `beban_kerja` (syarat min. VRAM/RAM/SSD), `aturan_alokasi` (% budget per kategori), `aturan_prioritas` (pengali bobot), `komponen` (fakta: harga, skor, socket, tipe RAM, watt, kapasitas), `aturan_rakitan` (paket pakar toko), `gpu_dataset` (spesifikasi GPU) |
+| **Basis pengetahuan** | Tabel `beban_kerja` (syarat min. VRAM/RAM/SSD), `aturan_alokasi` (% budget per kategori), `aturan_prioritas` (pengali bobot), `komponen` (fakta: harga, skor, socket, tipe RAM, watt, kapasitas), `aturan_rakitan` (paket pakar toko) |
 | **Mesin inferensi** | `lib/ExpertSystem.php` — forward chaining: fakta pengguna → bobot kategori (R1–R4) → pilih part berurutan CPU→Motherboard→GPU→RAM→Storage→Cooler→Casing→PSU, tiap pilihan memicu aturan kompatibilitas → verifikasi → koreksi bila melebihi budget |
-| **Antarmuka** | `recommendation.html` (input fakta), `result.html` (hasil + jejak penalaran), `catalog.html`, `gpu-dataset.html` |
+| **Antarmuka** | `recommendation.html` + `recommendation-2..6.html` (kuesioner 6 halaman dengan progress bar), `result.html`, `catalog.html`, `database.html` + `database-<kategori>.html` |
 | **Penjelasan (explanation)** | Alasan per part, daftar cek kompatibilitas, dan "jejak penalaran" di halaman hasil |
 
 Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form factor motherboard–casing, kapasitas cooler ≥ TDP CPU, PSU ≥ 1,25× beban (aman ≥ 1,4×), peringatan bottleneck CPU–GPU, dan iGPU bila tanpa VGA.
@@ -37,3 +38,13 @@ Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form fact
 - Budget sangat kecil (mis. gaming < Rp 5 juta untuk 8 part) tidak mungkin dipenuhi; sistem tetap menampilkan konfigurasi minimum dengan penanda "melebihi budget".
 - Bila hanya memilih sebagian komponen (mode upgrade), sistem tidak mengetahui part lama Anda sehingga tidak bisa memeriksa kompatibilitas dengannya.
 - Belum ada panel admin untuk CRUD komponen — saat ini ubah data lewat phpMyAdmin. Ini kandidat pengembangan berikutnya.
+
+
+## 5. Perubahan v3: data dari API
+- **Sumber data**: tabel `komponen` kini diisi dari API lewat `db/sync_parts.php` (`lib/PartsSync.php` + `lib/PartsNormalizer.php`). Data contoh lama otomatis dinonaktifkan per kategori setelah sinkronisasi berhasil.
+- **Yang diturunkan oleh normalizer** (tidak ada di API): socket CPU (dari nama model), tipe RAM motherboard (dari nama/socket), TDP & skor GPU (tabel chipset di `PartsNormalizer::GPU`), kapasitas pendingin cooler, skor 0–100 tiap komponen. Bila tidak bisa dipastikan, baris tetap tampil di Database tetapi tidak dipakai mesin pakar (`utama = 0`). Mesin hanya memakai varian termurah per model.
+- **Harga**: USD × kurs `usd_idr` × `price_factor`, dibulatkan. Harga di dataset bersifat acuan, bukan harga toko; atur kurs/faktor di `config/parts_api.php`.
+- **Gambar**: dataset ini tidak menyertakan foto per produk, jadi dipakai ilustrasi per kategori (`assets/`). Bila sumber API Anda menyediakan kolom `image`/`image_url`, otomatis disimpan di `komponen.image_url` dan ditampilkan.
+- **Endpoint baru**: `api/meta.php` (kategori, jumlah, harga mulai), `api/parts.php` (pencarian + filter + paginasi + facet), `api/featured.php` (beranda). `api/gpu.php` dan `gpu-dataset.html` dihapus (digantikan `database-gpu.html`).
+- **Navigasi**: Beranda · Rekomendasi · Katalog · Database (dropdown 8 kategori) · Kontak.
+- **Tema**: `theme.css` (dimuat setelah `style.css`).

@@ -9,8 +9,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 
 <body class="pd-body">
@@ -51,24 +52,20 @@
   <!-- NAVBAR -->
   <header>
     <div class="wrap">
-
-      <a href="index.html" class="logo">
-        <img src="assets/logo.png" alt="Logo Walisongo Komputer">
-      </a>
-
-      <nav>
+      <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo Walisongo Komputer"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html">Beranda</a>
-        <a href="recommendation.html">Rekomendasi Rakit PC</a>
-        <a href="catalog.html">Katalog Komponen</a>
-        <a href="gpu-dataset.html">Database GPU</a>
-        <a href="contact.html" class="on">Bantuan &amp; Kontak</a>
+        <a href="recommendation.html">Rekomendasi</a>
+        <a href="catalog.html">Katalog</a>
+        <div class="dd">
+          <a href="database.html" class="dd-link">Database</a>
+          <button type="button" class="dd-caret" aria-label="Buka daftar database" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" class="i"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu" role="menu"><a href="database-cpu.html" role="menuitem"><b>CPU</b><small>Processor</small></a><a href="database-gpu.html" role="menuitem"><b>GPU</b><small>Kartu grafis</small></a><a href="database-motherboard.html" role="menuitem"><b>Motherboard</b><small>Papan induk</small></a><a href="database-ram.html" role="menuitem"><b>RAM</b><small>Memori</small></a><a href="database-storage.html" role="menuitem"><b>Storage</b><small>SSD & HDD</small></a><a href="database-psu.html" role="menuitem"><b>PSU</b><small>Catu daya</small></a><a href="database-cooler.html" role="menuitem"><b>Cooler</b><small>Pendingin CPU</small></a><a href="database-casing.html" role="menuitem"><b>Casing</b><small>Case PC</small></a><a href="database.html" class="dd-all" role="menuitem">Lihat semua database →</a></div>
+        </div>
+        <a href="contact.html" class="on">Kontak</a>
       </nav>
-
-      <a href="contact.html" class="btn dark">
-        <svg class="i"><use href="#chat"/></svg>
-        Tanya Admin
-      </a>
-
+      <a href="contact.html" class="btn dark hd-cta"><svg class="i"><use href="#chat"/></svg>Tanya Admin</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -234,21 +231,16 @@
   <!-- FOOTER -->
   <footer>
     <div class="wrap">
-
       <div>
         <b>Walisongo Komputer</b>
-        <p>
-          © 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya
-          memilih spesifikasi idaman Anda.
-        </p>
+        <p>© 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya memilih spesifikasi idaman Anda. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
       </div>
-
       <nav>
-        <a href="recommendation.html">Panduan Memilih Spesifikasi</a>
-        <a href="catalog.html">Katalog Toko</a>
-        <a href="contact.html">Hubungi Admin</a>
+        <a href="recommendation.html">Rekomendasi</a>
+        <a href="catalog.html">Katalog</a>
+        <a href="database.html">Database</a>
+        <a href="contact.html">Kontak</a>
       </nav>
-
     </div>
   </footer>
 
