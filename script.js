@@ -1,4 +1,4 @@
-/* Fungsi bersama: tautan WhatsApp dan peta toko.
+/* Fungsi bersama: tautan WhatsApp, peta toko, dan navigasi (dropdown Database + menu mobile).
    GANTI nomor dan alamat di bawah ini dengan data toko yang sebenarnya. */
 
 var WA_NUMBER = "6281290242008";
@@ -19,5 +19,24 @@ document.addEventListener("click", function (e) {
   if (map) {
     e.preventDefault();
     window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MAP_QUERY), "_blank", "noopener");
+    return;
+  }
+
+  // dropdown Database: klik/ketuk pada layar sentuh membuka menu, klik di luar menutup
+  var dd = document.querySelector(".dd");
+  var tg = e.target.closest(".dd-caret");
+  if (dd && tg) { e.preventDefault(); var o = dd.classList.toggle("open"); tg.setAttribute("aria-expanded", o); return; }
+  if (dd && !e.target.closest(".dd")) { dd.classList.remove("open"); var c = dd.querySelector(".dd-caret"); if (c) { c.setAttribute("aria-expanded", "false"); } }
+
+  // menu mobile
+  var nt = e.target.closest(".nav-toggle");
+  if (nt) { var open = document.body.classList.toggle("nav-open"); nt.setAttribute("aria-expanded", open); }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    var dd = document.querySelector(".dd");
+    if (dd) { dd.classList.remove("open"); }
+    document.body.classList.remove("nav-open");
   }
 });

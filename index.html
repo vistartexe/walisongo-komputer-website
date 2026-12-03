@@ -9,8 +9,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 
 <body>
@@ -101,24 +102,20 @@
   <!-- NAVBAR -->
   <header>
     <div class="wrap">
-
-      <a href="index.html" class="logo">
-        <img src="assets/logo.png" alt="Logo Walisongo Komputer">
-      </a>
-
-      <nav>
+      <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo Walisongo Komputer"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html" class="on">Beranda</a>
-        <a href="recommendation.html">Rekomendasi Rakit PC</a>
-        <a href="catalog.html">Katalog Komponen</a>
-        <a href="gpu-dataset.html">Database GPU</a>
-        <a href="contact.html">Bantuan &amp; Kontak</a>
+        <a href="recommendation.html">Rekomendasi</a>
+        <a href="catalog.html">Katalog</a>
+        <div class="dd">
+          <a href="database.html" class="dd-link">Database</a>
+          <button type="button" class="dd-caret" aria-label="Buka daftar database" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" class="i"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu" role="menu"><a href="database-cpu.html" role="menuitem"><b>CPU</b><small>Processor</small></a><a href="database-gpu.html" role="menuitem"><b>GPU</b><small>Kartu grafis</small></a><a href="database-motherboard.html" role="menuitem"><b>Motherboard</b><small>Papan induk</small></a><a href="database-ram.html" role="menuitem"><b>RAM</b><small>Memori</small></a><a href="database-storage.html" role="menuitem"><b>Storage</b><small>SSD & HDD</small></a><a href="database-psu.html" role="menuitem"><b>PSU</b><small>Catu daya</small></a><a href="database-cooler.html" role="menuitem"><b>Cooler</b><small>Pendingin CPU</small></a><a href="database-casing.html" role="menuitem"><b>Casing</b><small>Case PC</small></a><a href="database.html" class="dd-all" role="menuitem">Lihat semua database →</a></div>
+        </div>
+        <a href="contact.html">Kontak</a>
       </nav>
-
-      <a href="contact.html" class="btn dark">
-        <svg class="i"><use href="#chat"/></svg>
-        Tanya Admin
-      </a>
-
+      <a href="contact.html" class="btn dark hd-cta"><svg class="i"><use href="#chat"/></svg>Tanya Admin</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -149,24 +146,24 @@
 
           <a href="catalog.html" class="btn out">
             <svg class="i"><use href="#grid"/></svg>
-            Jelajahi Panduan Komponen
+            Jelajahi Katalog
           </a>
         </div>
 
         <div class="stats">
           <div>
-            <b>100%</b>
-            <span>Garansi Resmi Tiap Part</span>
+            <b id="stTotal">…</b>
+            <span>Komponen dari database API</span>
           </div>
 
           <div>
-            <b>Spesifik</b>
-            <span>Rekomendasi Satuan</span>
+            <b id="stCats">8</b>
+            <span>Kategori: CPU hingga Casing</span>
           </div>
 
           <div>
             <b>Bebas Bottleneck</b>
-            <span>Kesesuaian Antar Part</span>
+            <span>Cek kesesuaian antar part</span>
           </div>
         </div>
 
@@ -286,144 +283,16 @@
 
         <div class="cat-h">
           <div>
-            <span class="eyebrow">Katalog rekomendasi per part</span>
-            <h2>Rekomendasi Komponen Terpopuler per Kategori</h2>
+            <span class="eyebrow">Database komponen</span>
+            <h2>Jelajahi Komponen per Kategori</h2>
           </div>
 
           <p>
-            Pilihan komponen terbaik per kategori dengan perbandingan
-            spesifikasi inti dan harga satuan.
+            Setiap kategori menampilkan komponen skor tertinggi, jumlah data, dan harga mulai dari database API.
           </p>
         </div>
 
-        <div class="grid3 prods">
-
-          <!-- PROCESSOR -->
-          <article class="card prod">
-            <div class="pimg">
-              <span class="badge">Kategori CPU</span>
-              <img src="assets/prosesor.png" alt="Processor">
-            </div>
-
-            <div class="pbody">
-              <div class="ph">
-                <h3>AMD Ryzen &amp; Intel Core</h3>
-                <em>Mulai Rp 1.5jt</em>
-              </div>
-
-              <p class="pick">
-                Pilihan: AMD Ryzen 5 7600X &amp; Intel Core i5-14600K
-              </p>
-
-              <ul>
-                <li>
-                  <svg class="i"><use href="#chip"/></svg>
-                  Ryzen 5 7600X • 6C/12T • Up to 5.3GHz (~Rp 3.45jt)
-                </li>
-
-                <li>
-                  <svg class="i"><use href="#gauge"/></svg>
-                  Core i5-14600K • 14C/20T • Up to 5.3GHz (~Rp 5.25jt)
-                </li>
-
-                <li>
-                  <svg class="i"><use href="#ok"/></svg>
-                  Socket AM5 &amp; LGA1700 • Garansi Resmi 3 Tahun
-                </li>
-              </ul>
-
-              <a href="#" class="btn">
-                Lihat Detail Spesifikasi Part
-                <svg class="i"><use href="#doc"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- VGA -->
-          <article class="card prod top">
-            <span class="tag-top">Paling Dicari</span>
-
-            <div class="pimg">
-              <span class="badge">Kategori GPU</span>
-              <img src="assets/gpu.png" alt="VGA">
-            </div>
-
-            <div class="pbody">
-              <div class="ph">
-                <h3>NVIDIA GeForce &amp; AMD Radeon</h3>
-                <em>Mulai Rp 4.8jt</em>
-              </div>
-
-              <p class="pick">
-                Pilihan: NVIDIA RTX 4060 8GB &amp; AMD RX 7600 XT 16GB
-              </p>
-
-              <ul>
-                <li>
-                  <svg class="i"><use href="#bolt"/></svg>
-                  RTX 4060 8GB • TDP 115W • Rekomendasi PSU 500W
-                </li>
-
-                <li>
-                  <svg class="i"><use href="#gauge"/></svg>
-                  RX 7600 XT 16GB VRAM • Cocok Rendering &amp; AI
-                </li>
-
-                <li>
-                  <svg class="i"><use href="#shield"/></svg>
-                  Dukungan Ray Tracing &amp; DLSS 3 / FSR 3
-                </li>
-              </ul>
-
-              <a href="#" class="btn">
-                Lihat Detail Spesifikasi Part
-                <svg class="i"><use href="#arrow"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- RAM DAN SSD -->
-          <article class="card prod">
-            <div class="pimg">
-              <span class="badge">Memory &amp; Storage</span>
-              <img src="assets/memori.png" alt="RAM dan SSD">
-            </div>
-
-            <div class="pbody">
-              <div class="ph">
-                <h3>DDR5 Kit &amp; NVMe Gen 4</h3>
-                <em>Mulai Rp 850rb</em>
-              </div>
-
-              <p class="pick">
-                Pilihan: RAM DDR5 32GB 6000MHz &amp; NVMe Gen 4 1TB
-              </p>
-
-              <ul>
-                <li>
-                  <svg class="i"><use href="#chip"/></svg>
-                  RAM 32GB (2×16GB) 6000MHz CL30 • Low Latency
-                </li>
-
-                <li>
-                  <svg class="i"><use href="#gauge"/></svg>
-                  SSD NVMe Gen4 1TB Read 7000MB/s (~Rp 1.35jt)
-                </li>
-
-                <li>
-                  <svg class="i"><use href="#shield"/></svg>
-                  Garansi Resmi Lifetime (RAM) &amp; 5 Tahun (SSD)
-                </li>
-              </ul>
-
-              <a href="#" class="btn">
-                Lihat Detail Spesifikasi Part
-                <svg class="i"><use href="#doc"/></svg>
-              </a>
-            </div>
-          </article>
-
-        </div>
+        <div class="feat-grid" id="featGrid"><p class="muted">Memuat komponen dari API…</p></div>
       </div>
     </section>
 
@@ -467,23 +336,21 @@
   <!-- FOOTER -->
   <footer>
     <div class="wrap">
-
       <div>
         <b>Walisongo Komputer</b>
-        <p>
-          © 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya
-          memilih spesifikasi idaman Anda.
-        </p>
+        <p>© 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya memilih spesifikasi idaman Anda. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
       </div>
-
       <nav>
-        <a href="recommendation.html">Panduan Memilih Spesifikasi</a>
-        <a href="catalog.html">Katalog Toko</a>
-        <a href="contact.html">Hubungi Admin</a>
+        <a href="recommendation.html">Rekomendasi</a>
+        <a href="catalog.html">Katalog</a>
+        <a href="database.html">Database</a>
+        <a href="contact.html">Kontak</a>
       </nav>
-
     </div>
   </footer>
 
+<script src="script.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

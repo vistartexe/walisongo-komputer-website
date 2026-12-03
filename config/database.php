@@ -20,7 +20,7 @@ function db(): PDO
     static $pdo = null;
     if ($pdo === null) {
         $c = db_config();
-        $dsn = "mysql:host={$c['host']};dbname={$c['name']};charset={$c['charset']}";
+        $dsn = getenv('WS_DB_DSN') ?: "mysql:host={$c['host']};dbname={$c['name']};charset={$c['charset']}"; // WS_DB_DSN: opsional (mis. sqlite untuk uji)
         $pdo = new PDO($dsn, $c['user'], $c['pass'], [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

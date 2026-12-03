@@ -52,7 +52,7 @@
         var d = a.harga - it.harga;
         return '<option value="' + WS.esc(a.kode) + '">' + WS.esc(a.nama) + " (" + WS.rp(a.harga) + (d ? ", " + (d > 0 ? "+" : "-") + WS.rp(Math.abs(d)) : "") + ")</option>";
       }).join("");
-      return '<div class="hs-part">' + icon(it.ico) + "<div><small>" + WS.esc(it.label || it.cat) + " <em>" + WS.esc(it.brand) + "</em></small>" +
+      return '<div class="hs-part">' + WS.imgByItem(it.img, it.slug, it.nama, "hs-thumb") + "<div><small>" + WS.esc(it.label || it.cat) + " <em>" + WS.esc(it.brand) + "</em></small>" +
         "<b>" + WS.esc(it.nama) + "</b><span>" + WS.esc(it.spek) + "</span>" +
         '<span class="hs-why-part">' + WS.esc(it.alasan) + "</span>" +
         (it.stok !== "Stok Tersedia" ? '<span class="hs-stok">' + WS.esc(it.stok) + "</span>" : "") +
@@ -88,8 +88,8 @@
     WS.api("api/validate.php", { kodes: codes, work: data.input.work }).then(function (r) {
       var alt = b.items[idx].alt.filter(function (a) { return a.kode === sel.value; })[0];
       var old = b.items[idx];
-      b.items[idx] = Object.assign({}, old, { kode: alt.kode, nama: alt.nama, harga: alt.harga, spek: "Dipilih manual (menggantikan " + old.nama + ")",
-        alasan: "Ditukar manual oleh Anda; kompatibilitas diperiksa ulang oleh sistem.", alt: [{ kode: old.kode, nama: old.nama, harga: old.harga }].concat(old.alt.filter(function (a) { return a.kode !== alt.kode; })) });
+      b.items[idx] = Object.assign({}, old, { kode: alt.kode, nama: alt.nama, harga: alt.harga, brand: alt.brand || old.brand, img: alt.img || old.img, spek: "Dipilih manual (menggantikan " + old.nama + ")",
+        alasan: "Ditukar manual oleh Anda; kompatibilitas diperiksa ulang oleh sistem.", alt: [{ kode: old.kode, nama: old.nama, harga: old.harga, brand: old.brand, img: old.img }].concat(old.alt.filter(function (a) { return a.kode !== alt.kode; })) });
       b.total = r.total; b.watt = r.watt; b.psu_min = r.psu_min; b.checks = r.checks;
       b.title = b.title + " (dimodifikasi)";
       render();

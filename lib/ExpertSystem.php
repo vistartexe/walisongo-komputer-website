@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/PartsCatalog.php';
 /**
  * Mesin inferensi Sistem Pakar Rekomendasi Spesifikasi Komputer.
  *
@@ -36,6 +37,8 @@ class ExpertSystem
         'VS Code'  => ['CPU' => 4, 'RAM' => 3],
     ];
 
+    const FF_RANK = ['ITX' => 1, 'mATX' => 2, 'ATX' => 3, 'EATX' => 4];
+
     private $db;
     private $parts = [];
     private $alok  = [];
@@ -53,10 +56,8 @@ class ExpertSystem
      * ---------------------------------------------------------------- */
     private function loadKnowledge(): void
     {
-        $sql = "SELECT k.*, g.mem_size_gb AS ds_vram, g.mem_bus_width AS ds_bus, g.release_year AS ds_year
-                FROM komponen k
-                LEFT JOIN gpu_dataset g ON g.product_name = k.dataset_nama AND g.manufacturer = k.brand
-                WHERE k.stok_status <> 'Habis'";
+        // hanya komponen berharga, tersedia, dan berstatus "utama" (varian termurah per model dari API)
+        $sql = "SELECT k.* FROM komponen k WHERE k.stok_status <> 'Habis' AND k.harga > 0 AND k.utama = 1";
         foreach (self::ORDER as $c) { $this->parts[$c] = []; }
         foreach ($this->db->query($sql) as $r) {
             foreach (['id_part', 'harga', 'watt_tdp', 'skor_gaming', 'skor_kreator', 'kapasitas', 'igpu'] as $k) {
@@ -315,8 +316,10 @@ class ExpertSystem
             $tdp = $ch['CPU']['watt_tdp'];
             $l = $apply($l, function ($p) use ($tdp) { return $p['kapasitas'] >= $tdp; }, "tidak ada cooler untuk TDP {$tdp}W", $notes);
         }
-        if ($cat === 'Casing' && isset($ch['Motherboard']) && $ch['Motherboard']['form_factor'] === 'ATX') {
-            $l = $apply($l, function ($p) { return $p['form_factor'] === 'ATX'; }, 'tidak ada casing ATX', $notes);
+        if ($cat === 'Casing' && isset($ch['Motherboard'])) {
+            $need = self::FF_RANK[$ch['Motherboard']['form_factor']] ?? 2;
+            $l = $apply($l, function ($p) use ($need) { return (self::FF_RANK[$p['form_factor']] ?? 0) >= $need; },
+                        'tidak ada casing yang muat motherboard ' . $ch['Motherboard']['form_factor'], $notes);
         }
         if ($cat === 'PSU') {
             $need = $this->psuNeed($ch, $c['prio']);
@@ -376,8 +379,8 @@ class ExpertSystem
         }
         if (isset($ch['Motherboard'], $ch['Casing'])) {
             $mf = $ch['Motherboard']['form_factor']; $cf = $ch['Casing']['form_factor'];
-            ($mf === 'ATX' && $cf !== 'ATX')
-                ? $add('err', 'Motherboard ATX tidak muat di casing mATX')
+            ((self::FF_RANK[$mf] ?? 2) > (self::FF_RANK[$cf] ?? 3))
+                ? $add('err', "Motherboard $mf tidak muat di casing $cf")
                 : $add('ok', "Form factor $mf muat di casing $cf");
         }
         if (isset($ch['CPU'], $ch['Cooler'])) {
@@ -430,6 +433,7 @@ class ExpertSystem
             $items[] = [
                 'cat' => $cat, 'ico' => self::ICON[$cat], 'kode' => $p['kode_part'], 'nama' => $p['nama_part'],
                 'brand' => $p['brand'], 'label' => $p['label_peran'], 'spek' => $p['spesifikasi_singkat'],
+                'img' => PartsCatalog::image($p), 'slug' => PartsCatalog::slugOf($cat),
                 'harga' => $p['harga'], 'stok' => $p['stok_status'], 'garansi' => $p['garansi'],
                 'alasan' => $this->reason($cat, $p, $ch, $b, $c),
                 'alt' => $this->alternatives($cat, $ch, $c),
@@ -473,15 +477,12 @@ class ExpertSystem
                 return "Socket {$p['socket']} dan {$p['tipe_ram']} sesuai dengan komponen lain, form factor {$p['form_factor']}." . $cap;
             case 'GPU':
                 $s = "VRAM {$p['kapasitas']}GB" . ($min['vram'] ? " (syarat minimal {$min['vram']}GB)" : '') . ", skor {$p[$col]}/100.";
-                if (!empty($p['ds_year'])) {
-                    $s .= ' Dataset GPU: rilis ' . $p['ds_year'] . (!empty($p['ds_bus']) ? ", bus memori {$p['ds_bus']}-bit" : '')
-                        . ', VRAM ' . rtrim(rtrim((string)$p['ds_vram'], '0'), '.') . 'GB.';
-                }
+                if (!empty($p['spesifikasi_singkat'])) { $s .= ' Chipset: ' . $p['varian'] . '.'; }
                 return $s . $cap;
             case 'RAM':
                 return "{$p['kapasitas']}GB {$p['tipe_ram']} (syarat beban kerja minimal {$min['ram']}GB)." . $cap;
             case 'Storage':
-                return "{$p['kapasitas']}GB NVMe (syarat minimal {$min['ssd']}GB), skor kecepatan {$p[$col]}/100." . $cap;
+                return "{$p['kapasitas']}GB " . ($p['varian'] ?: 'SSD') . " (syarat minimal {$min['ssd']}GB), skor kecepatan {$p[$col]}/100." . $cap;
             case 'Cooler':
                 $tdp = isset($ch['CPU']) ? $ch['CPU']['watt_tdp'] : 0;
                 return "Kapasitas pendinginan {$p['kapasitas']}W" . ($tdp ? " untuk CPU {$tdp}W." : '.') . $cap;
@@ -502,7 +503,7 @@ class ExpertSystem
             if ($q['kode_part'] === $cur['kode_part']) { continue; }
             $test = $ch; $test[$cat] = $q;
             if ($this->errors($this->check($test, $c))) { continue; }
-            $out[] = ['kode' => $q['kode_part'], 'nama' => $q['nama_part'], 'harga' => $q['harga'],
+            $out[] = ['kode' => $q['kode_part'], 'nama' => $q['nama_part'], 'harga' => $q['harga'], 'brand' => $q['brand'], 'img' => PartsCatalog::image($q),
                       'd' => abs($q['harga'] - $cur['harga'])];
         }
         usort($out, function ($a, $b) { return $a['d'] <=> $b['d']; });
@@ -525,6 +526,9 @@ class ExpertSystem
                                  JOIN komponen k ON k.id_part = d.id_part WHERE d.id_aturan = :id");
         $q->execute([':id' => $a['id_aturan']]);
         $parts = $q->fetchAll();
+        $live = $this->db->prepare("SELECT COUNT(*) FROM detail_aturan_komponen d JOIN komponen k ON k.id_part = d.id_part WHERE d.id_aturan = :id AND k.stok_status = 'Habis'");
+        $live->execute([':id' => $a['id_aturan']]);
+        if ((int)$live->fetchColumn() > 0) { return null; } // paket memakai part contoh yang sudah dinonaktifkan oleh data API
         $total = 0; foreach ($parts as $p) { $total += (int)$p['harga']; }
         return [
             'nama' => $a['nama_paket'], 'judul' => $a['judul_kombinasi'], 'psu_watt' => (int)$a['rekomendasi_psu_watt'],
