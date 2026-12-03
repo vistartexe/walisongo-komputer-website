@@ -9,7 +9,7 @@ require_once __DIR__ . '/PartsCatalog.php';
  *   aturan_prioritas -> pengali bobot per prioritas pengguna
  *   komponen         -> fakta komponen (harga, skor, socket, tipe RAM, watt, dst)
  *   gpu_dataset      -> data spesifikasi GPU (pengayaan informasi)
- *   aturan_rakitan   -> paket rakitan rekomendasi pakar toko
+ *   aturan_rakitan   -> aturan pakar (paket konfigurasi rekomendasi)
  *
  * Alur forward chaining: fakta pengguna -> bobot kategori -> pilih part berurutan
  * (CPU -> Motherboard -> GPU -> RAM -> Storage -> Cooler -> Casing -> PSU), setiap
@@ -510,7 +510,7 @@ class ExpertSystem
         return array_map(function ($x) { unset($x['d']); return $x; }, array_slice($out, 0, 3));
     }
 
-    /** Paket rekomendasi pakar toko (tabel aturan_rakitan) bila cocok & semua part dipilih. */
+    /** Aturan pakar paket konfigurasi (tabel aturan_rakitan) bila cocok & semua part dipilih. */
     private function ruleMatch(array $c): ?array
     {
         if (count($c['cats']) < 8) { return null; }

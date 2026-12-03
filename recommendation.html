@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body class="pd-body wz-body" data-step="1">
@@ -94,7 +94,7 @@
       <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo Walisongo Komputer"></a>
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html">Beranda</a>
-        <a href="recommendation.html" class="on">Rekomendasi</a>
+        <a href="recommendation.html?reset=1" class="on">Rekomendasi</a>
         <a href="catalog.html">Katalog</a>
         <div class="dd">
           <a href="database.html" class="dd-link">Database</a>
@@ -109,8 +109,13 @@
   </header>
   <div class="wz-progress" id="wzProgress" aria-label="Progres kuesioner"></div>
   <main class="pd-main wz-main">
+    <section class="pd-panel wz-code" id="wzCode">
+      <div class="wz-code-tx"><span class="pd-ic"><svg class="i"><use href="#bookmark"></use></svg></span><div><h2>Sudah punya kode rekomendasi?</h2><p>Masukkan kode untuk langsung membuka kembali hasil rekomendasi Anda, tanpa mengisi kuesioner dari awal.</p></div></div>
+      <form class="wz-code-form" id="wzCodeForm" autocomplete="off" novalidate><label for="codeInput" class="sr-only">Kode rekomendasi</label><input type="text" id="codeInput" name="kode" maxlength="12" placeholder="Contoh: A7K2M9QX" inputmode="text" autocapitalize="characters" spellcheck="false"><button type="submit" class="btn dark">Buka Hasil <svg class="i"><use href="#arrow"/></svg></button></form>
+      <p class="wz-err" id="codeErr" role="alert" hidden></p>
+    </section>
     <section class="pd-panel wz-card">
-      <div class="wz-head"><span class="pill">Langkah 1 dari 6</span><h1>Komponen apa yang ingin dicarikan?</h1><p>Pilih komponen yang perlu direkomendasikan. Pilih semuanya bila ingin merakit PC lengkap. Data dan harga diambil langsung dari database API.</p></div>
+      <div class="wz-head"><span class="pill">Langkah 1 dari 6</span><h1>Komponen apa yang ingin dicarikan?</h1><p>Pilih komponen yang perlu direkomendasikan. Pilih semuanya untuk mendapatkan rekomendasi PC lengkap. Data dan harga diambil langsung dari database API.</p></div>
       <div class="wz-tools"><span id="partCount" class="wz-count" aria-live="polite"></span><div><button type="button" class="wz-link" id="wzReset">Mulai dari awal</button><button type="button" class="wz-link" id="all">Pilih semua</button><button type="button" class="wz-link" id="none">Kosongkan</button></div></div><div class="wz-parts">
 <label class="wz-part"><input type="checkbox" name="part" data-s="CPU"><span class="wz-part-in"><span class="wz-thumb" data-thumb="cpu"></span><span class="wz-part-tx"><b>Processor (CPU)</b><small>Otak komputasi yang menentukan kecepatan kerja.</small><em data-meta="cpu">memuat data…</em></span><span class="wz-tick"><svg viewBox="0 0 24 24" class="i"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
 <label class="wz-part"><input type="checkbox" name="part" data-s="VGA"><span class="wz-part-in"><span class="wz-thumb" data-thumb="gpu"></span><span class="wz-part-tx"><b>Kartu Grafis (VGA/GPU)</b><small>Wajib untuk gaming, render 3D, dan AI.</small><em data-meta="gpu">memuat data…</em></span><span class="wz-tick"><svg viewBox="0 0 24 24" class="i"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
@@ -132,7 +137,7 @@
     <div class="wrap">
       <div>
         <b>Walisongo Komputer</b>
-        <p>© 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya memilih spesifikasi idaman Anda. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
+        <p>© 2026 Walisongo Komputer Semarang. Sistem Pakar Rekomendasi Spesifikasi Komputer Berdasarkan Kebutuhan Pengguna. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
       </div>
       <nav>
         <a href="recommendation.html">Rekomendasi</a>
@@ -142,7 +147,7 @@
       </nav>
     </div>
   </footer>
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
   <script src="js/common.js"></script>
   <script src="js/wizard.js"></script>
 </body>

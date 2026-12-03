@@ -22,7 +22,7 @@
   var LAB = {
     work: { desain: "Desain Grafis & Video 4K", gaming: "Gaming & Streaming", "3d": "Arsitektur, 3D Render & AI", kantor: "Kantor, Kuliah & Multitasking" },
     budget: { lt5: "< 5 Juta", "5-10": "5 - 10 Juta", "10-18": "10 - 18 Juta", "18-28": "18 - 28 Juta", gt28: "> 28 Juta" },
-    prio: { performa: "Performa & Kompatibilitas 100%", upgrade: "Siap Upgrade Jangka Panjang", efisien: "Efisiensi Daya & Suhu Dingin", hemat: "Budget Saver (Nilai Terbaik)" },
+    prio: { performa: "Performa Maksimal & Kompatibel", upgrade: "Siap Upgrade Jangka Panjang", efisien: "Efisiensi Daya & Suhu Dingin", hemat: "Budget Saver (Nilai Terbaik)" },
     brand: { bebas: "Rekomendasi Bebas Bottleneck", "intel-nvidia": "Prioritas Intel + NVIDIA", amd: "Prioritas Full AMD" }
   };
   var SW_DEFAULT = {
@@ -154,14 +154,14 @@
   }
   function partCount() {
     var e = $("#partCount");
-    if (e) { e.textContent = S.parts.length + " dari " + PARTS.length + " komponen dipilih" + (S.parts.length === PARTS.length ? " (Rakit Full Part)" : ""); }
+    if (e) { e.textContent = S.parts.length + " dari " + PARTS.length + " komponen dipilih" + (S.parts.length === PARTS.length ? " (PC lengkap)" : ""); }
   }
 
   /* ---------- langkah 6: ringkasan ---------- */
   function renderSummary() {
     if (!$("#sPart")) { return; }
     var names = PARTS.filter(function (p) { return S.parts.indexOf(p.s) > -1; }).map(function (p) { return p.t.replace(/ \(.*\)/, ""); });
-    $("#sPart").textContent = S.parts.length === PARTS.length ? "Rakit Full (8 Part)" : (names.join(", ") || "-");
+    $("#sPart").textContent = S.parts.length === PARTS.length ? "PC lengkap (8 komponen)" : (names.join(", ") || "-");
     $("#sCount").textContent = S.parts.length + " dari " + PARTS.length + " komponen";
     $("#sWork").textContent = LAB.work[S.work] || "-";
     $("#sSw").textContent = S.sw.length ? S.sw.length + " software dipilih" : "Belum ada software";
@@ -233,7 +233,28 @@
     if (e.target.closest("#wzBack")) { save(); }
   });
 
+  /* ---------- form kode rekomendasi (langkah 1) ---------- */
+  var codeForm = $("#wzCodeForm");
+  if (codeForm) {
+    codeForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var raw = $("#codeInput").value.trim(), err = $("#codeErr");
+      var m = raw.match(/[?&]k=([A-Za-z0-9]+)/);           // izinkan menempel tautan lama
+      var kode = (m ? m[1] : raw).toUpperCase().replace(/[^A-Z0-9]/g, "");
+      var fail = function (t) { err.textContent = t; err.hidden = false; $("#codeInput").focus(); };
+      if (kode.length < 6) { fail("Kode rekomendasi terdiri dari 8 karakter huruf/angka. Periksa kembali kode Anda."); return; }
+      err.hidden = true;
+      WS.api("api/result.php?k=" + encodeURIComponent(kode)).then(function () {
+        location.href = "result.html?k=" + encodeURIComponent(kode);
+      }).catch(function () { fail("Kode \u201C" + kode + "\u201D tidak ditemukan. Pastikan kode sudah benar."); });
+    });
+  }
+
   /* ---------- init ---------- */
+  if (/[?&]reset=1/.test(location.search)) {   // klik "Rekomendasi" di navbar = mulai dari awal
+    reset();
+    if (history.replaceState) { history.replaceState(null, "", location.pathname); }
+  }
   var gap = cur > 1 ? firstIncomplete(cur) : 0;
   if (gap) {
     try { sessionStorage.setItem("ws_rec_msg", "Selesaikan Langkah " + gap + " (" + STEPS[gap - 1].label + ") terlebih dahulu."); } catch (e) {}

@@ -24,7 +24,7 @@ Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form fact
 ## 3. Fitur baru / revisi
 - **Koneksi database** (PDO) + 7 endpoint di `api/`: `recommend`, `result`, `validate`, `feedback`, `parts`, `gpu`.
 - **Form rekomendasi hidup**: ringkasan pilihan real-time, tombol "Pilih Semua", **input budget spesifik** (mengganti rentang), validasi.
-- **Halaman hasil dinamis**: rekomendasi utama + 2 alternatif (Hemat & Performa Tinggi) yang bisa "Jadikan Utama", **tukar part per satuan** dengan validasi kompatibilitas ulang di server, paket pakar toko dari `aturan_rakitan`, pesan via WhatsApp, cetak/simpan PDF.
+- **Halaman hasil dinamis**: rekomendasi utama + 2 alternatif (Hemat & Performa Tinggi) yang bisa "Jadikan Utama", **tukar komponen per satuan** dengan validasi kompatibilitas ulang di server, paket pakar toko dari `aturan_rakitan`, pesan via WhatsApp, cetak/simpan PDF.
 - **Riwayat & tautan berbagi**: setiap hasil disimpan dengan kode 8 karakter (`result.html?k=KODE`).
 - **Umpan balik pengguna** (`feedback_rekomendasi`) — bahan evaluasi kepuasan untuk bab pengujian.
 - **Katalog dari database** (sebelumnya array statis) — 49 komponen siap pakai.
@@ -44,7 +44,15 @@ Aturan kompatibilitas: socket CPU–motherboard, tipe RAM (DDR4/DDR5), form fact
 - **Sumber data**: tabel `komponen` kini diisi dari API lewat `db/sync_parts.php` (`lib/PartsSync.php` + `lib/PartsNormalizer.php`). Data contoh lama otomatis dinonaktifkan per kategori setelah sinkronisasi berhasil.
 - **Yang diturunkan oleh normalizer** (tidak ada di API): socket CPU (dari nama model), tipe RAM motherboard (dari nama/socket), TDP & skor GPU (tabel chipset di `PartsNormalizer::GPU`), kapasitas pendingin cooler, skor 0–100 tiap komponen. Bila tidak bisa dipastikan, baris tetap tampil di Database tetapi tidak dipakai mesin pakar (`utama = 0`). Mesin hanya memakai varian termurah per model.
 - **Harga**: USD × kurs `usd_idr` × `price_factor`, dibulatkan. Harga di dataset bersifat acuan, bukan harga toko; atur kurs/faktor di `config/parts_api.php`.
-- **Gambar**: dataset ini tidak menyertakan foto per produk, jadi dipakai ilustrasi per kategori (`assets/`). Bila sumber API Anda menyediakan kolom `image`/`image_url`, otomatis disimpan di `komponen.image_url` dan ditampilkan.
+- **Gambar**: seluruh komponen memakai **ilustrasi per kategori** (`assets/parts/*.svg`); foto produk dari API tidak dipakai.
 - **Endpoint baru**: `api/meta.php` (kategori, jumlah, harga mulai), `api/parts.php` (pencarian + filter + paginasi + facet), `api/featured.php` (beranda). `api/gpu.php` dan `gpu-dataset.html` dihapus (digantikan `database-gpu.html`).
 - **Navigasi**: Beranda · Rekomendasi · Katalog · Database (dropdown 8 kategori) · Kontak.
-- **Tema**: `theme.css` (dimuat setelah `style.css`).
+- **Tema**: `css/theme.css` (dimuat setelah `css/style.css`).
+
+## 6. Perubahan v4: fokus sistem pakar (rekomendasi saja)
+- **Ruang lingkup**: situs hanya memberi rekomendasi spesifikasi; tidak ada layanan perakitan atau penjualan unit. Teks halaman beranda, hasil, katalog, dan kontak disesuaikan.
+- **Struktur folder**: CSS di `css/` (`style.css`, `theme.css`), seluruh JavaScript di `js/` (termasuk `script.js` dan `shortlist.js`).
+- **Kode rekomendasi**: halaman hasil menyalin *kode* (bukan tautan); halaman Rekomendasi (langkah 1) punya form untuk membuka hasil dari kode (`result.html?k=KODE`).
+- **Navbar "Rekomendasi"** membuka `recommendation.html?reset=1` yang mereset kuesioner; tombol "Ingin Ubah Komponen / Budget" di halaman hasil mempertahankan jawaban.
+- **Katalog**: tombol "Tambah ke Daftar" + tombol melayang "Daftar Pilihan" (pop-up daftar komponen, total estimasi, dan tombol konsultasi ke admin via WhatsApp). Daftar disimpan di `localStorage` peramban.
+- Dataset GPU lama (`dataset/gpu_specs_*.csv`) dihapus karena tidak dipakai; cache API tetap di `dataset/api_cache/`.

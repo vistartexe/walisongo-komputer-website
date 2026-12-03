@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Walisongo Komputer | Bantuan &amp; Kontak</title>
+  <title>Walisongo Komputer | Tentang Sistem &amp; Kontak</title>
 
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body class="pd-body">
@@ -55,7 +55,7 @@
       <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo Walisongo Komputer"></a>
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html">Beranda</a>
-        <a href="recommendation.html">Rekomendasi</a>
+        <a href="recommendation.html?reset=1">Rekomendasi</a>
         <a href="catalog.html">Katalog</a>
         <div class="dd">
           <a href="database.html" class="dd-link">Database</a>
@@ -75,49 +75,103 @@
       <svg class="i"><use href="#home"/></svg>
       <a href="index.html">Beranda</a>
       <span>›</span>
-      <b>Bantuan &amp; Kontak</b>
+      <b>Tentang Sistem &amp; Kontak</b>
     </nav>
 
     <!-- JUDUL -->
     <section class="pd-panel bk-hero">
 
-      <span class="kt-pill"><i></i> Garansi Resmi &amp; Transparansi Harga</span>
+      <span class="kt-pill"><i></i> Sistem Pakar Rekomendasi Spesifikasi Komputer</span>
 
-      <h1>Pusat Bantuan &amp; Kontak Toko</h1>
+      <h1>Tentang Sistem &amp; Bantuan</h1>
 
       <p>
-        Ada pertanyaan seputar rakitan PC, kompatibilitas komponen, atau ingin
-        datang langsung ke toko Walisongo Komputer? Kami siap membantu dengan
-        ramah dan transparan bagi semua pengguna perakitan komputer.
+        Sistem pakar ini memberi rekomendasi spesifikasi komputer berdasarkan kebutuhan
+        pengguna. Punya pertanyaan tentang hasil rekomendasi, kode rekomendasi, atau
+        ingin memberi masukan untuk pengembangan sistem? Hubungi admin dan pengembang di sini.
       </p>
 
       <div class="bk-meta">
-        <span><svg class="i"><use href="#ok"/></svg>Panduan &amp; Pengecekan Gratis</span>
+        <span><svg class="i"><use href="#ok"/></svg>Hanya rekomendasi, bukan layanan perakitan</span>
       </div>
 
     </section>
 
-    <!-- SALURAN BANTUAN -->
-    <div class="bk-sec" id="saluran">
-      <h2>Saluran Bantuan Langsung</h2>
-      <p>Pilih cara bertanya atau bertemu yang paling cocok dengan Anda.</p>
+    <!-- TENTANG SISTEM -->
+    <div class="bk-sec" id="tentang">
+      <h2>Tujuan &amp; Cara Kerja Sistem</h2>
+      <p>Memahami bagaimana rekomendasi Anda dihasilkan.</p>
     </div>
 
-    <div class="bk-sec">
+    <div class="bk-ch">
+
+      <article class="bk-card">
+        <span class="pd-ic"><svg class="i"><use href="#check"/></svg></span>
+        <h3>1. Anda Menjawab Kuesioner</h3>
+        <p>Pilih komponen yang dicari, beban kerja utama, rentang budget, prioritas, dan preferensi platform. Seluruh langkah dapat diulang kapan saja.</p>
+      </article>
+
+      <article class="bk-card">
+        <span class="pd-ic"><svg class="i"><use href="#cog"/></svg></span>
+        <h3>2. Sistem Menalar dengan Aturan Pakar</h3>
+        <p>Metode <b>forward chaining</b> menerapkan aturan IF-THEN dari basis pengetahuan untuk membagi budget, memilih komponen, dan memeriksa kompatibilitasnya.</p>
+      </article>
+
+      <article class="bk-card">
+        <span class="pd-ic"><svg class="i"><use href="#list"/></svg></span>
+        <h3>3. Anda Menerima Rekomendasi &amp; Kode</h3>
+        <p>Hasil berupa spesifikasi lengkap, estimasi harga, alasan tiap pilihan, dan <b>kode rekomendasi</b> untuk membuka kembali hasil di halaman Rekomendasi.</p>
+      </article>
+
+    </div>
+
+    <!-- SALURAN BANTUAN -->
+    <div class="bk-sec" id="saluran">
+      <h2>Hubungi Admin &amp; Pengembang</h2>
+      <p>Admin Walisongo Komputer memberi masukan seputar hasil rekomendasi. Admin dan pengembang tidak menyediakan jasa perakitan.</p>
+    </div>
+
+    <div class="bk-ch">
 
       <article class="bk-card">
         <span class="pd-ic"><svg class="i"><use href="#chat"/></svg></span>
-        <h3>Hubungi Admin via WhatsApp</h3>
+        <h3>Konsultasi Hasil Rekomendasi</h3>
         <p>
-          Konsultasi spesifikasi part, cek ketersediaan stok, dan panduan
-          daftar gratis langsung bersama admin kami.
+          Sertakan kode rekomendasi Anda agar admin dapat melihat hasil yang sama
+          dan memberi masukan yang tepat.
         </p>
         <div class="bk-box">
           <div class="bk-row"><small>Nomor Admin</small><b>+62 812-9024-2008</b></div>
         </div>
-        <a href="#" class="btn dark" data-wa="Halo admin Walisongo Komputer, saya ingin bertanya seputar rakitan PC.">
+        <a href="#" class="btn dark" data-wa="Halo admin Walisongo Komputer, saya ingin berkonsultasi tentang hasil rekomendasi sistem pakar. Kode rekomendasi saya: ">
           <svg class="i"><use href="#chat"/></svg>
           Chat WhatsApp Admin
+        </a>
+      </article>
+
+      <article class="bk-card">
+        <span class="pd-ic"><svg class="i"><use href="#badge"/></svg></span>
+        <h3>Punya Kode Rekomendasi?</h3>
+        <p>
+          Buka kembali hasil rekomendasi Anda kapan saja dengan memasukkan kode
+          8 karakter di halaman Rekomendasi.
+        </p>
+        <a href="recommendation.html" class="btn out" style="margin-top:auto">
+          <svg class="i"><use href="#arrow"/></svg>
+          Masukkan Kode Rekomendasi
+        </a>
+      </article>
+
+      <article class="bk-card">
+        <span class="pd-ic"><svg class="i"><use href="#grid"/></svg></span>
+        <h3>Lihat Data Komponen</h3>
+        <p>
+          Periksa data komponen yang dipakai sistem, lengkap dengan spesifikasi dan harga
+          estimasi, di halaman Katalog dan Database.
+        </p>
+        <a href="catalog.html" class="btn out" style="margin-top:auto">
+          <svg class="i"><use href="#grid"/></svg>
+          Buka Katalog
         </a>
       </article>
 
@@ -131,50 +185,51 @@
           <svg class="i"><use href="#chat"/></svg>
           <div>
             <h2>Pertanyaan yang Sering Diajukan</h2>
-            <p>Jawaban gamblang dan terhitung semua yang baru pertama kali merakit PC.</p>
+            <p>Seputar cara kerja dan batasan sistem pakar ini.</p>
           </div>
         </div>
 
         <details open>
-          <summary>Apakah saya bisa konsultasi dulu sebelum beli komponen?
-            <svg class="i"><use href="#chev"/></svg></summary>
+          <summary>Apakah admin atau pengembang merakitkan komputer saya? <svg class="i"><use href="#chev"/></svg></summary>
           <p>
-            Tentu saja! Konsultasi sepenuhnya <b>gratis</b> tanpa paksaan
-            membeli. Anda bisa bertanya langsung via WhatsApp admin kami
-            atau memanfaatkan sistem pencarian cerdas kami untuk
-            menyesuaikan pilihan dengan anggaran dan kebutuhan software Anda.
+            Tidak. Sistem ini <b>hanya memberi rekomendasi spesifikasi</b>. Admin dan
+            pengembang tidak menyediakan jasa perakitan maupun penjualan unit. Anda bebas
+            menggunakan hasil rekomendasi untuk membeli dan merakit di tempat pilihan Anda.
           </p>
         </details>
 
         <details>
-          <summary>Bagaimana jika komponen yang saya pilih ternyata tidak kompatibel?
-            <svg class="i"><use href="#chev"/></svg></summary>
+          <summary>Bagaimana sistem menentukan rekomendasi? <svg class="i"><use href="#chev"/></svg></summary>
           <p>
-            Sebelum Anda membayar, admin kami mengecek socket prosesor,
-            tipe RAM, dimensi casing, hingga kebutuhan daya PSU. Bila setelah
-            pembelian ditemukan part yang tidak cocok akibat kesalahan
-            rekomendasi kami, kami bantu tukar dengan part yang sesuai.
+            Sistem memakai metode <b>forward chaining</b>: fakta dari jawaban Anda
+            (beban kerja, budget, prioritas) dicocokkan dengan aturan pakar untuk
+            menyusun kombinasi komponen. Jejak penalarannya dapat dilihat di halaman hasil.
           </p>
         </details>
 
         <details>
-          <summary>Berapa lama proses perakitan PC sampai siap dibawa pulang?
-            <svg class="i"><use href="#chev"/></svg></summary>
+          <summary>Apakah hasilnya dijamin kompatibel? <svg class="i"><use href="#chev"/></svg></summary>
           <p>
-            Umumnya <b>1–2 hari kerja</b> bila seluruh komponen tersedia di
-            toko. Prosesnya mencakup perakitan, manajemen kabel rapi,
-            instalasi sistem operasi, serta tes benchmark. Untuk part
-            indent, estimasi waktu kami kabarkan sebelumnya.
+            Sistem memeriksa socket CPU dan motherboard, tipe RAM, form factor casing,
+            kapasitas pendingin, dan kebutuhan daya PSU. Pemeriksaan ini sangat membantu,
+            namun tetap periksa kembali spesifikasi lengkap produk sebelum membeli.
           </p>
         </details>
 
         <details>
-          <summary>Apakah semua komponen bergaransi resmi distributor Indonesia?
-            <svg class="i"><use href="#chev"/></svg></summary>
+          <summary>Dari mana data komponen dan harganya? <svg class="i"><use href="#chev"/></svg></summary>
           <p>
-            Ya. Semua komponen yang kami jual bergaransi resmi distributor
-            Indonesia, lengkap dengan box kemasan asli dan nota pembelian
-            sebagai dasar klaim garansi.
+            Data komponen berasal dari dataset API terbuka (PC Part Dataset). Harga adalah
+            <b>estimasi</b> dan dapat berbeda dari harga di toko atau marketplace, sehingga
+            ketersediaannya perlu dicek ulang.
+          </p>
+        </details>
+
+        <details>
+          <summary>Bagaimana cara membuka kembali hasil rekomendasi saya? <svg class="i"><use href="#chev"/></svg></summary>
+          <p>
+            Salin kode rekomendasi di halaman hasil, lalu masukkan pada kolom
+            &ldquo;Sudah punya kode rekomendasi?&rdquo; di halaman Rekomendasi.
           </p>
         </details>
       </section>
@@ -183,8 +238,8 @@
         <div class="bk-ph">
           <svg class="i"><use href="#mail"/></svg>
           <div>
-            <h2>Kirim Pesan Ringkas</h2>
-            <p>Tinggalkan pertanyaan, admin kami segera menghubungi Anda.</p>
+            <h2>Kirim Pertanyaan atau Masukan</h2>
+            <p>Pesan akan diteruskan ke admin lewat WhatsApp.</p>
           </div>
         </div>
 
@@ -197,29 +252,33 @@
             <input id="fWa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required>
           </label>
 
-          <label>Topik Pertanyaan
+          <label>Topik
             <select id="fTopik">
-              <option>Konsultasi Rakit PC</option>
-              <option>Cek Kompatibilitas Part</option>
-              <option>Info Harga &amp; Stok</option>
-              <option>Klaim Garansi</option>
+              <option>Pertanyaan tentang Hasil Rekomendasi</option>
+              <option>Kode Rekomendasi</option>
+              <option>Data Komponen / Harga Tidak Sesuai</option>
+              <option>Saran Pengembangan Sistem</option>
               <option>Lainnya</option>
             </select>
           </label>
 
-          <label>Pesan Singkat
-            <textarea id="fPesan" placeholder="Tuliskan kebutuhan rakitan, budget, atau part yang ingin ditanyakan…" required></textarea>
+          <label>Kode Rekomendasi (opsional)
+            <input id="fKode" type="text" maxlength="12" placeholder="Contoh: A7K2M9QX" autocapitalize="characters">
+          </label>
+
+          <label>Pesan
+            <textarea id="fPesan" placeholder="Tuliskan pertanyaan atau masukan Anda tentang sistem rekomendasi…" required></textarea>
           </label>
 
           <p class="bk-err" id="fErr" role="alert"></p>
 
           <button type="submit" class="btn dark">
             <svg class="i"><use href="#send"/></svg>
-            Kirim Pertanyaan
+            Kirim Pesan
           </button>
 
           <p class="bk-note">
-            Data Anda aman dan hanya digunakan untuk menjawab pertanyaan Anda.
+            Data Anda hanya digunakan untuk menjawab pertanyaan Anda.
           </p>
         </form>
       </section>
@@ -233,7 +292,7 @@
     <div class="wrap">
       <div>
         <b>Walisongo Komputer</b>
-        <p>© 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya memilih spesifikasi idaman Anda. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
+        <p>© 2026 Walisongo Komputer Semarang. Sistem Pakar Rekomendasi Spesifikasi Komputer Berdasarkan Kebutuhan Pengguna. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
       </div>
       <nav>
         <a href="recommendation.html">Rekomendasi</a>
@@ -244,7 +303,7 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
   <script>
     document.getElementById("msgForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -262,7 +321,8 @@
       var text = "Halo admin Walisongo Komputer,\n" +
         "Nama: " + nama + "\n" +
         "WhatsApp: " + wa + "\n" +
-        "Topik: " + document.getElementById("fTopik").value + "\n\n" + pesan;
+        "Topik: " + document.getElementById("fTopik").value + "\n" +
+        (document.getElementById("fKode").value.trim() ? "Kode rekomendasi: " + document.getElementById("fKode").value.trim().toUpperCase() + "\n" : "") + "\n" + pesan;
       window.open(waLink(text), "_blank", "noopener");
     });
   </script>

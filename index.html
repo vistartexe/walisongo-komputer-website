@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body>
@@ -105,7 +105,7 @@
       <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo Walisongo Komputer"></a>
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html" class="on">Beranda</a>
-        <a href="recommendation.html">Rekomendasi</a>
+        <a href="recommendation.html?reset=1">Rekomendasi</a>
         <a href="catalog.html">Katalog</a>
         <div class="dd">
           <a href="database.html" class="dd-link">Database</a>
@@ -158,12 +158,12 @@
 
           <div>
             <b id="stCats">8</b>
-            <span>Kategori: CPU hingga Casing</span>
+            <span>Kategori komponen</span>
           </div>
 
           <div>
             <b>Bebas Bottleneck</b>
-            <span>Cek kesesuaian antar part</span>
+            <span>Kompatibel antar part</span>
           </div>
         </div>
 
@@ -176,11 +176,11 @@
 
         <span class="eyebrow">Sangat mudah &amp; cepat</span>
 
-        <h2>Hanya 3 Langkah Mudah Menemukan Komponen Tepat</h2>
+        <h2>Hanya 3 Langkah Mudah Mendapatkan Rekomendasi</h2>
 
         <p class="sub">
           Tidak perlu pusing membaca tabel spesifikasi yang rumit.
-          Kami bantu pilihkan konfigurasi part yang paling pas dan bebas bottleneck.
+          Sistem pakar membantu memilihkan spesifikasi yang paling pas dan seimbang.
         </p>
 
         <div class="grid3">
@@ -220,11 +220,11 @@
             </div>
 
             <span class="eyebrow">Langkah 3</span>
-            <h3>Dapatkan Rekomendasi Part Spesifik</h3>
+            <h3>Dapatkan Rekomendasi Spesifikasi</h3>
 
             <p>
               Disertai analisis kecocokan socket motherboard, efisiensi daya PSU,
-              estimasi harga satuan transparan, dan jaminan kompatibilitas 100%.
+              estimasi harga tiap komponen, dan hasil pemeriksaan kompatibilitas.
             </p>
           </div>
 
@@ -236,41 +236,36 @@
     <section class="why">
       <div class="wrap c">
 
-        <span class="eyebrow">Mengapa memilih kami?</span>
+        <span class="eyebrow">Mengapa sistem pakar ini?</span>
 
-        <h2>Pengalaman Merakit PC yang Tenang, Amanah &amp; Profesional</h2>
+        <h2>Rekomendasi Spesifikasi Komputer yang Objektif &amp; Sesuai Kebutuhan</h2>
 
         <p class="sub">
-          Kami memastikan setiap komponen bersinergi maksimal demi performa stabil
-          dalam jangka panjang.
+          Sistem pakar ini membantu Anda menentukan spesifikasi komputer yang tepat sebelum membeli,
+          berdasarkan kebutuhan kerja, budget, dan aturan kompatibilitas antar komponen.
         </p>
 
         <div class="grid2" style="text-align:left">
 
           <div class="card feat">
-            <div class="ico">
-              <svg class="i"><use href="#ok"/></svg>
-            </div>
-
-            <h3>Kompatibilitas 100% Terjamin</h3>
-
-            <p>
-              Bebas bottleneck &amp; dijamin klop tiap part. Kami mengecek
-              kecocokan socket motherboard, soket prosesor, daya PSU,
-              hingga dimensi casing.
-            </p>
+            <div class="ico"><svg class="i"><use href="#cog"/></svg></div>
+            <h3>Berbasis Aturan Pakar (Forward Chaining)</h3>
+            <p>Jawaban kuesioner Anda diproses dengan aturan IF-THEN dari basis pengetahuan, sehingga setiap rekomendasi punya jejak penalaran yang bisa ditelusuri.</p>
           </div>
-
           <div class="card feat">
-            <div class="ico">
-              <svg class="i"><use href="#badge"/></svg>
-            </div>
-
-            <h3>Harga Transparan &amp; Komponen Asli</h3>
-
-            <p>
-              Garansi resmi distributor Indonesia untuk setiap komponen.
-            </p>
+            <div class="ico"><svg class="i"><use href="#ok"/></svg></div>
+            <h3>Pemeriksaan Kompatibilitas Otomatis</h3>
+            <p>Sistem mencocokkan socket CPU dan motherboard, tipe RAM, ukuran casing, kapasitas pendingin, serta kebutuhan daya PSU.</p>
+          </div>
+          <div class="card feat">
+            <div class="ico"><svg class="i"><use href="#sliders"/></svg></div>
+            <h3>Disesuaikan dengan Kebutuhan &amp; Budget</h3>
+            <p>Hasil mengikuti beban kerja, rentang budget, dan prioritas Anda. Tiap komponen disertai alasan pemilihannya.</p>
+          </div>
+          <div class="card feat">
+            <div class="ico"><svg class="i"><use href="#chip"/></svg></div>
+            <h3>Data Komponen dari Sumber Terbuka</h3>
+            <p>Komponen dan spesifikasi diambil dari dataset API terbuka. Harga bersifat estimasi, ketersediaan dapat dikonfirmasi ke admin.</p>
           </div>
 
         </div>
@@ -301,18 +296,13 @@
       <div class="wrap">
         <div class="box">
 
-          <span class="pill">
-            <svg class="i"><use href="#tools"/></svg>
-            Konsultasi Admin Walisongo Komputer
-          </span>
-
           <h2>Punya Part Sendiri atau Mau Konsultasi Spesifik?</h2>
 
           <p>
-            Admin Walisongo Komputer siap bantu lewat WhatsApp.
-            Mau upgrade bertahap, cek kompatibilitas komponen yang sudah
-            Anda miliki, atau racik dari nol, kami bantu dengan ramah
-            dan transparan.
+            Admin Walisongo Komputer siap memberi masukan lewat WhatsApp
+            mengenai hasil rekomendasi atau cek kompatibilitas komponen yang sudah Anda miliki.
+            Perlu diketahui, layanan kami terbatas pada rekomendasi spesifikasi,
+            bukan perakitan atau penjualan unit.
           </p>
 
           <div class="cta">
@@ -338,7 +328,7 @@
     <div class="wrap">
       <div>
         <b>Walisongo Komputer</b>
-        <p>© 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya memilih spesifikasi idaman Anda. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
+        <p>© 2026 Walisongo Komputer Semarang. Sistem Pakar Rekomendasi Spesifikasi Komputer Berdasarkan Kebutuhan Pengguna. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
       </div>
       <nav>
         <a href="recommendation.html">Rekomendasi</a>
@@ -349,7 +339,7 @@
     </div>
   </footer>
 
-<script src="script.js"></script>
+<script src="js/script.js"></script>
 <script src="js/common.js"></script>
 <script src="js/home.js"></script>
 </body>

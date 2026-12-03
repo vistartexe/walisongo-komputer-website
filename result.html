@@ -14,8 +14,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body class="pd-body">
@@ -150,7 +150,7 @@
       <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo Walisongo Komputer"></a>
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html">Beranda</a>
-        <a href="recommendation.html" class="on">Rekomendasi</a>
+        <a href="recommendation.html?reset=1" class="on">Rekomendasi</a>
         <a href="catalog.html">Katalog</a>
         <div class="dd">
           <a href="database.html" class="dd-link">Database</a>
@@ -177,8 +177,7 @@
                         <svg class="i">
                             <use href="#ok"></use>
                         </svg>
-                        Analisis Kompatibilitas Soket &amp; Daya:
-                        100% Cocok (Bebas Bottleneck)
+                        Pemeriksaan Kompatibilitas Soket &amp; Daya: Lolos
                     </span>
 
                     <h1>
@@ -190,8 +189,8 @@
                         <b id="hWork">Desain Grafis &amp; Video 4K</b>
                         dengan estimasi budget
                         <b id="hBud">Rp 14 - 18 Juta</b>,
-                        berikut pilihan part individual paling seimbang,
-                        kompatibel 100%, dan bebas bottleneck.
+                        berikut kombinasi komponen yang disarankan sistem pakar,
+                        sudah diperiksa kompatibilitasnya dan seimbang performanya.
                     </p>
                 </div>
 
@@ -200,14 +199,14 @@
                         <svg class="i">
                             <use href="#down"></use>
                         </svg>
-                        Unduh Rincian Part (PDF)
+                        Unduh Rincian (PDF)
                     </a>
 
                     <a href="#" id="bSave" class="btn dark">
                         <svg class="i">
                             <use href="#bookmark"></use>
                         </svg>
-                        Salin Tautan
+                        Salin Kode
                     </a>
                 </div>
 
@@ -226,8 +225,8 @@
                 </span>
 
                 <div>
-                    <small>Sistem Racikan:</small>
-                    <b id="sCount">8 Komponen Modular Terpilih</b>
+                    <small>Hasil Rekomendasi:</small>
+                    <b id="sCount">8 Komponen Disarankan</b>
                 </div>
             </div>
 
@@ -239,7 +238,7 @@
                 </span>
 
                 <div>
-                    <small>Total Estimasi 8 Komponen:</small>
+                    <small>Total Estimasi Harga:</small>
                     <b class="g" id="sTotal">Rp 17.850.000</b>
                 </div>
             </div>
@@ -265,10 +264,10 @@
         <!-- JUDUL DAFTAR KOMPONEN -->
         <div class="hs-sec">
             <div>
-                <h2>Daftar Rincian Spesifikasi Komponen Per Part</h2>
+                <h2>Rincian Spesifikasi Komponen yang Direkomendasikan</h2>
                 <p>
-                    Susunan hardware individual terpilih dengan transparansi
-                    harga dan garansi resmi tiap komponen
+                    Komponen yang disarankan beserta estimasi harga dan
+                    alasan pemilihan tiap komponen
                 </p>
             </div>
         </div>
@@ -282,11 +281,10 @@
                     <svg class="i">
                         <use href="#ok"></use>
                     </svg>
-                    SPESIFIKASI UTAMA • MODULAR &amp; KOMPATIBILITAS
-                    100% TERUJI
+                    REKOMENDASI UTAMA • HASIL PENALARAN SISTEM PAKAR
                 </b>
 
-                <span>Konfigurasi Paling Seimbang &amp; Fleksibel</span>
+                <span>Kombinasi Paling Sesuai dengan Kebutuhan Anda</span>
             </div>
 
             <div class="hs-body">
@@ -295,39 +293,24 @@
                 <div class="hs-left">
 
                     <div class="hs-photo">
-                        <img src="assets/pc-build.png" alt="Rakitan PC">
-
-                        <span>
-                            <svg class="i">
-                                <use href="#shield"></use>
-                            </svg>
-                            Garansi sesuai distributor tiap part
-                        </span>
+                        <img src="assets/rekomendasi.svg" alt="Ilustrasi rekomendasi komponen komputer">
                     </div>
-
                     <div class="hs-status">
-
                         <div>
-                            <small>Layanan Spesial:</small>
-                            <b>
-                                Gratis Jasa Rakit, Instal Windows 11 &amp;
-                                Driver, Cable Management Rapi
-                            </b>
+                            <small>Metode:</small>
+                            <b>Forward Chaining (aturan pakar)</b>
                         </div>
-
                         <div>
-                            <small>Testing &amp; QC:</small>
-                            <b>Stress Test 2 Jam (AIDA64 &amp; Furmark)</b>
+                            <small>Kode Rekomendasi:</small>
+                            <b id="hKode">-</b>
                         </div>
-
                     </div>
-
                     <div class="hs-btn">
                         <a href="contact.html" id="bOrder" class="btn hs-soft" style="margin-top: 10px;">
                             <svg class="i">
                                 <use href="#chat"></use>
                             </svg>
-                            Konsultasi Penyesuaian Part via WhatsApp
+                            Konsultasikan Hasil dengan Admin
                         </a>
                     </div>
 
@@ -339,10 +322,10 @@
 
                     <div class="hs-top">
                         <small id="hKonf">
-                            Konfigurasi Spesifikasi Komponen Pilihan
+                            Konfigurasi Komponen yang Direkomendasikan
                         </small>
 
-                        <span class="pd-tag">Bebas Custom Satuan</span>
+                        <span class="pd-tag">Dapat Ditukar Per Komponen</span>
                     </div>
 
                     <h2 class="hs-title" id="hTitle">
@@ -359,9 +342,9 @@
                     </div>
 
                     <p class="hs-note" id="hNote">
-                        Setiap komponen dapat dibeli terpisah, ditukar dengan
-                        merek lain, atau dirakitkan langsung gratis oleh
-                        admin Walisongo Komputer.
+                        Ini adalah rekomendasi spesifikasi. Setiap komponen dapat
+                        ditukar dengan pilihan lain di bawah; sistem akan memeriksa
+                        ulang kompatibilitasnya.
                     </p>
 
 
@@ -395,10 +378,10 @@
                             <svg class="i">
                                 <use href="#grid"></use>
                             </svg>
-                            Rincian Harga &amp; Spesifikasi Part (Transparan):
+                            Rincian Komponen &amp; Estimasi Harga:
                         </h3>
 
-                        <span class="pd-tag">Bisa Ditukar Per Satuan</span>
+                        <span class="pd-tag">Bisa Ditukar</span>
                     </div>
 
                     <div id="hParts"></div>
@@ -421,13 +404,13 @@
             <div>
                 <h2>Pilihan Alternatif untuk Perbandingan</h2>
                 <p>
-                    Dua konfigurasi PC rakitan alternatif lainnya dengan
-                    target performa dan budget yang berbeda
+                    Dua konfigurasi alternatif dengan
+                    prioritas performa dan budget yang berbeda
                 </p>
             </div>
 
             <span class="pd-tag">
-                2 Opsi Racikan • Siap Dirakit
+                2 Opsi Alternatif
             </span>
         </div>
 
@@ -449,9 +432,9 @@
                 </b>
 
                 <p>
-                    Bebas tukar merek casing, tambah kapasitas SSD, ganti
-                    seri GPU, atau minta rekomendasi motherboard alternatif
-                    via admin Walisongo Komputer.
+                    Ganti komponen lewat menu &ldquo;Tukar part&rdquo; pada daftar di atas,
+                    atau konsultasikan hasil rekomendasi ini dengan admin
+                    Walisongo Komputer.
                 </p>
             </div>
 
@@ -459,7 +442,7 @@
                 <svg class="i">
                     <use href="#chat"></use>
                 </svg>
-                Tanya Admin Sekarang
+                Konsultasi ke Admin
             </a>
 
         </div>
@@ -475,14 +458,14 @@
             </span>
 
             <h2>
-                Apakah racikan komponen ini sudah sesuai dengan budget
+                Apakah rekomendasi komponen ini sudah sesuai dengan budget
                 &amp; target Anda?
             </h2>
 
             <p>
-                Pilihan spesifikasi ini dapat langsung disimpan untuk
-                dibawa ke toko atau disesuaikan kembali sesuai software
-                kerja Anda.
+                Simpan kode rekomendasi ini untuk membuka kembali hasilnya
+                kapan saja di halaman Rekomendasi, atau ubah kebutuhan
+                Anda untuk mendapatkan hasil yang berbeda.
             </p>
 
             <div class="hs-fb">
@@ -491,7 +474,7 @@
                     <svg class="i">
                         <use href="#bookmark"></use>
                     </svg>
-                    Salin Tautan Rekomendasi Ini
+                    Salin Kode Rekomendasi Ini
                 </a>
 
                 <a href="recommendation.html" class="btn pd-back">
@@ -507,7 +490,7 @@
                 <svg class="i">
                     <use href="#print"></use>
                 </svg>
-                Cetak atau simpan lembar spesifikasi rakitan ini
+                Cetak atau simpan lembar rekomendasi ini
                 sebagai dokumen PDF
             </a>
 
@@ -521,7 +504,7 @@
     <div class="wrap">
       <div>
         <b>Walisongo Komputer</b>
-        <p>© 2026 Walisongo Komputer Semarang. Solusi praktis dan terpercaya memilih spesifikasi idaman Anda. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
+        <p>© 2026 Walisongo Komputer Semarang. Sistem Pakar Rekomendasi Spesifikasi Komputer Berdasarkan Kebutuhan Pengguna. Data komponen bersumber dari PC Part Dataset (API terbuka).</p>
       </div>
       <nav>
         <a href="recommendation.html">Rekomendasi</a>
@@ -532,7 +515,7 @@
     </div>
   </footer>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/common.js"></script>
     <script src="js/result.js"></script>
 </body>

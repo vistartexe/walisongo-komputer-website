@@ -1,7 +1,7 @@
 /* Helper bersama: format rupiah, escape HTML, panggilan API, gambar komponen, toast. */
 window.WS = (function () {
   var FALLBACK = {
-    cpu: "assets/prosesor.png", gpu: "assets/gpu.png", ram: "assets/memori.png", motherboard: "assets/parts/motherboard.svg",
+    cpu: "assets/parts/cpu.svg", gpu: "assets/parts/gpu.svg", ram: "assets/parts/ram.svg", motherboard: "assets/parts/motherboard.svg",
     storage: "assets/parts/storage.svg", psu: "assets/parts/psu.svg", cooler: "assets/parts/cooler.svg", casing: "assets/parts/casing.svg"
   };
 
@@ -50,15 +50,15 @@ window.WS = (function () {
 
   function debounce(fn, ms) { var t; return function () { var a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms); }; }
 
-  // gambar komponen: foto dari API bila ada, jika gagal dimuat -> ilustrasi kategori
+  // gambar komponen: selalu ilustrasi per kategori
   function img(p, cls) {
     var fb = FALLBACK[p.cat] || FALLBACK.cpu;
-    return '<img class="' + (cls || "p-img") + '" src="' + esc(p.image || fb) + '" alt="' + esc(p.name) + '" loading="lazy" ' +
+    return '<img class="' + (cls || "p-img") + '" src="' + fb + '" alt="' + esc(p.name) + '" loading="lazy" ' +
            "onerror=\"this.onerror=null;this.src='" + fb + "'\">";
   }
   function imgByItem(src, slug, alt, cls) {
     var fb = FALLBACK[slug] || FALLBACK.cpu;
-    return '<img class="' + (cls || "p-img") + '" src="' + esc(src || fb) + '" alt="' + esc(alt) + '" loading="lazy" ' +
+    return '<img class="' + (cls || "p-img") + '" src="' + fb + '" alt="' + esc(alt) + '" loading="lazy" ' +
            "onerror=\"this.onerror=null;this.src='" + fb + "'\">";
   }
 
