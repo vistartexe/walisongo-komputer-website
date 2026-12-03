@@ -394,9 +394,6 @@ class PartsNormalizer
             $row = self::$fn($rec, $cfg);
             if (!$row) { continue; }
             $row['harga'] = self::price($rec['price'] ?? null, $cfg);
-            // gambar bila API menyediakan (docyx tidak, tetapi sumber lain umumnya punya)
-            $img = $rec['image_url'] ?? $rec['image'] ?? $rec['img'] ?? ($rec['images'][0] ?? null);
-            $row['image_url'] = is_string($img) && preg_match('#^https?://#', $img) ? mb_substr($img, 0, 300) : null;
             // nama sama = produk sama: simpan yang berharga terendah (harga > 0 diutamakan)
             $dup = strtolower($row['nama']);
             if (isset($seen[$dup])) {

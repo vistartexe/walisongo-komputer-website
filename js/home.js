@@ -11,7 +11,7 @@
       var host = $("#featGrid"); if (!host) { return; }
       host.innerHTML = m.categories.map(function (c) {
         var top = (f[c.slug] || [])[0];
-        return '<article class="card prod-lite"><a class="pl-media" href="database-' + c.slug + '.html" aria-label="Database ' + WS.esc(c.short) + '">' +
+        return '<article class="card prod-lite"><a class="pl-media" href="db-comps/database-' + c.slug + '.html" aria-label="Database ' + WS.esc(c.short) + '">' +
           (top ? WS.img(top, "p-img") : WS.imgByItem(c.image, c.slug, c.label, "p-img")) + '<span class="p-badge">' + WS.esc(c.short) + "</span></a>" +
           '<div class="pl-body"><h3>' + WS.esc(c.label) + "</h3>" +
           (top ? '<p class="pl-top"><span>Skor tertinggi</span>' + WS.esc(top.name) + "</p>" : '<p class="pl-top">Belum ada data</p>') +

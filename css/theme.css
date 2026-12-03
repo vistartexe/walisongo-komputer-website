@@ -375,7 +375,7 @@ footer nav a { opacity: .85; transition: .15s; } footer nav a:hover { opacity: 1
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .hs-part { grid-template-columns: 68px 1fr auto !important; }
 .hs-part > .hs-thumb { align-self: start; margin-top: 2px; }
-header .logo img { height: 62px !important; width: auto; }
+header .logo img { height: 72px !important; width: auto; }
 .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 56px; }
 .feat { min-height: 0; } .feat .ico { margin-bottom: 26px; }
 .dd-link.on, .dd-link.on + .dd-caret { box-shadow: none; }

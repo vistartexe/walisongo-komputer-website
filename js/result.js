@@ -1,4 +1,4 @@
-/* Halaman hasil: render rekomendasi sistem pakar, tukar part, simpan, pesan, umpan balik. */
+/* Halaman hasil: render rekomendasi sistem pakar, tukar part, simpan, pesan. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var token = new URLSearchParams(location.search).get("k");
@@ -10,7 +10,7 @@
   function fail(msg) {
     document.querySelector("main").innerHTML =
       '<div class="pd-panel" style="text-align:center"><h2>Rekomendasi tidak dapat ditampilkan</h2><p>' + WS.esc(msg) +
-      '</p><p style="margin-top:18px"><a class="btn dark" href="recommendation.html">Isi Kuesioner Rekomendasi</a></p></div>';
+      '</p><p style="margin-top:18px"><a class="btn dark" href="recommendation/recommendation.html">Isi Kuesioner Rekomendasi</a></p></div>';
   }
 
   WS.api("api/result.php?k=" + encodeURIComponent(token)).then(function (d) {
@@ -114,22 +114,12 @@
     var pro = e.target.closest("[data-promote]");
     if (pro) { e.preventDefault(); var i = +pro.dataset.promote; var t = builds[0]; builds[0] = builds[i]; builds[i] = t; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (e.target.closest("#bPdf, #bPrint")) { e.preventDefault(); window.print(); return; }
-    if (e.target.closest("#bSave")) {
+    if (e.target.closest("#bSave, #bCopy")) {
       e.preventDefault();
       (navigator.clipboard ? navigator.clipboard.writeText(token) : Promise.reject()).then(function () {
         WS.toast("Kode rekomendasi disalin: " + token);
       }).catch(function () { WS.toast("Simpan kode rekomendasi Anda: " + token); });
       return;
-    }
-    if (e.target.closest("#bYes")) {
-      e.preventDefault();
-      WS.api("api/feedback.php", { k: token, pas: 1, rating: 5 }).then(function () {
-        WS.toast("Terima kasih! Umpan balik Anda tersimpan.");
-      }).catch(function (err) { WS.toast(err.message, true); });
-      return;
-    }
-    if (e.target.closest(".hs-fb .pd-back") && navigator.sendBeacon) {
-      navigator.sendBeacon("api/feedback.php", new Blob([JSON.stringify({ k: token, pas: 0 })], { type: "application/json" }));
     }
   });
 })();
