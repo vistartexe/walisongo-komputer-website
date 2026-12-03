@@ -3,16 +3,16 @@
 class PartsCatalog
 {
     const CATS = [
-        'cpu' => ['kat' => 'CPU', 'label' => 'Processor (CPU)', 'short' => 'CPU', 'img' => 'assets/prosesor.png', 'desc' => 'Otak komputasi: core, clock, TDP, dan socket.',
+        'cpu' => ['kat' => 'CPU', 'label' => 'Processor (CPU)', 'short' => 'CPU', 'img' => 'assets/parts/cpu.svg', 'desc' => 'Otak komputasi: core, clock, TDP, dan socket.',
             'cols' => ['cores' => 'Core / Thread', 'clock' => 'Clock', 'tdp' => 'TDP', 'socket' => 'Socket', 'igpu' => 'iGPU'],
             'filters' => ['socket' => 'Socket', 'brand' => 'Brand']],
-        'gpu' => ['kat' => 'GPU', 'label' => 'Kartu Grafis (GPU)', 'short' => 'GPU', 'img' => 'assets/gpu.png', 'desc' => 'Kartu grafis: chipset, VRAM, clock, dan panjang kartu.',
+        'gpu' => ['kat' => 'GPU', 'label' => 'Kartu Grafis (GPU)', 'short' => 'GPU', 'img' => 'assets/parts/gpu.svg', 'desc' => 'Kartu grafis: chipset, VRAM, clock, dan panjang kartu.',
             'cols' => ['chipset' => 'Chipset', 'vram' => 'VRAM', 'clock' => 'Clock', 'length' => 'Panjang', 'tdp' => 'Daya (TDP)'],
             'filters' => ['brand' => 'Chipset', 'minkap' => 'VRAM minimal']],
         'motherboard' => ['kat' => 'Motherboard', 'label' => 'Motherboard', 'short' => 'Motherboard', 'img' => 'assets/parts/motherboard.svg', 'desc' => 'Papan induk: socket, chipset, form factor, tipe RAM.',
             'cols' => ['socket' => 'Socket', 'chipset' => 'Chipset', 'ff' => 'Form Factor', 'ram' => 'Tipe RAM', 'slots' => 'Slot RAM', 'maxmem' => 'RAM Maks'],
             'filters' => ['socket' => 'Socket', 'ram' => 'Tipe RAM', 'ff' => 'Form Factor', 'brand' => 'Brand']],
-        'ram' => ['kat' => 'RAM', 'label' => 'RAM & Memory', 'short' => 'RAM', 'img' => 'assets/memori.png', 'desc' => 'Memori: tipe DDR, kecepatan, kapasitas, dan latensi.',
+        'ram' => ['kat' => 'RAM', 'label' => 'RAM & Memory', 'short' => 'RAM', 'img' => 'assets/parts/ram.svg', 'desc' => 'Memori: tipe DDR, kecepatan, kapasitas, dan latensi.',
             'cols' => ['speed' => 'Kecepatan', 'kit' => 'Kit', 'cap' => 'Total', 'cl' => 'CAS'],
             'filters' => ['ram' => 'Tipe RAM', 'minkap' => 'Kapasitas minimal', 'brand' => 'Brand']],
         'storage' => ['kat' => 'Storage', 'label' => 'SSD & Storage', 'short' => 'Storage', 'img' => 'assets/parts/storage.svg', 'desc' => 'Penyimpanan: kapasitas, jenis (NVMe/SATA/HDD), dan antarmuka.',
@@ -37,8 +37,8 @@ class PartsCatalog
 
     public static function image(array $r): string
     {
-        $u = (string)($r['image_url'] ?? '');
-        return $u !== '' ? $u : self::CATS[self::slugOf($r['kategori'])]['img'];
+        // hanya ilustrasi per kategori (foto produk dari API tidak dipakai)
+        return self::CATS[self::slugOf($r['kategori'])]['img'];
     }
 
     public static function shape(array $r): array
@@ -54,7 +54,7 @@ class PartsCatalog
             'image' => self::image($r), 'specs' => (object)$specs, 'varian' => $r['varian'] ?? null,
             'socket' => $r['socket'] ?? null, 'ramType' => $r['tipe_ram'] ?? null, 'ff' => $r['form_factor'] ?? null,
             'sumber' => $r['sumber'] ?? 'contoh',
-            'war' => ($r['sumber'] ?? '') === 'api' ? 'Cek stok & garansi ke admin' : 'Garansi ' . ($r['garansi'] ?? '-'),
+            'war' => ($r['sumber'] ?? '') === 'api' ? 'Harga estimasi, cek ketersediaan ke admin' : 'Garansi ' . ($r['garansi'] ?? '-'),
         ];
     }
 

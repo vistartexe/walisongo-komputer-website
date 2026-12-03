@@ -57,14 +57,15 @@
     $("#filters").innerHTML = h;
   }
 
+  var PARTS = {};
   function card(p) {
-    var wa = "Halo Walisongo Komputer, saya tertarik dengan " + p.name + " (" + WS.rp(p.price) + "). Apakah stok tersedia?";
+    PARTS[p.id] = p;
     return '<article class="part-card">' +
       '<div class="p-media">' + WS.img(p) + '<span class="p-badge">' + WS.esc(p.catLabel.replace(/ \(.*\)/, "")) + "</span></div>" +
       '<div class="p-body"><div class="p-brand">' + WS.esc(p.brand) + (p.produsen && p.produsen !== p.brand ? " · " + WS.esc(p.produsen) : "") + "</div>" +
       "<h3>" + WS.esc(p.name) + "</h3>" +
       "<ul>" + p.pts.map(function (t) { return "<li>" + WS.esc(t) + "</li>"; }).join("") + "</ul>" +
-      '<div class="p-foot"><b>' + WS.rp(p.price) + '</b><a class="btn dark sm" href="#" data-wa="' + WS.esc(wa) + '">Tanya Stok</a></div></div></article>';
+      '<div class="p-foot"><b>' + WS.rp(p.price) + '</b><button type="button" class="btn dark sm sl-add" data-sl-add="' + WS.esc(p.id) + '"></button></div></div></article>';
   }
 
   function pager(r) {
@@ -91,6 +92,7 @@
       $("#count").innerHTML = "<b>" + r.total.toLocaleString("id-ID") + "</b> komponen" + (S.cat !== "all" ? " · " + WS.esc(cat().label) : "") + (r.pages > 1 ? " · halaman " + r.page + " dari " + r.pages : "");
       $("#partGrid").innerHTML = r.items.length ? r.items.map(card).join("") :
         '<div class="empty"><b>Tidak ada komponen yang cocok.</b><p>Ubah kata kunci atau longgarkan filter.</p><button type="button" class="btn dark" id="clear">Reset Filter</button></div>';
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sl-add]"), WSList.mark);
       pager(r);
       if (scroll) { $("#catTop").scrollIntoView({ behavior: "smooth", block: "start" }); }
     }).catch(function (e) {
@@ -105,6 +107,8 @@
   }
 
   document.addEventListener("click", function (e) {
+    var ad = e.target.closest("[data-sl-add]");
+    if (ad) { var pp = PARTS[ad.getAttribute("data-sl-add")]; if (pp) { if (WSList.has(pp.id)) { WSList.remove(pp.id); } else { WSList.add(pp); WS.toast(pp.name + " ditambahkan ke daftar pilihan."); } } return; }
     var t = e.target.closest(".cat-tab");
     if (t) { resetFilters(); S.cat = t.dataset.cat; renderTabs(); load(); return; }
     var pb = e.target.closest("#pager button");
