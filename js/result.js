@@ -44,7 +44,7 @@
     var why = [];
     if (pk) { why.push("<b>Aturan pakar: " + WS.esc(pk.nama) + "</b> (" + WS.esc(pk.judul) + ")"); pk.alasan.forEach(function (a) { why.push(WS.esc(a)); }); }
     b.why.forEach(function (w) { why.push(WS.esc(w)); });
-    b.checks.forEach(function (c) { why.push((c.t === "ok" ? "✔ " : c.t === "warn" ? "⚠ " : "✖ ") + WS.esc(c.m)); });
+    b.checks.forEach(function (c) { why.push((c.t === "warn" ? "⚠ " : c.t === "err" ? "✖ " : "") + WS.esc(c.m)); });
     $("hWhy").innerHTML = why.map(function (w) { return "<li>" + icon("ok") + "<span>" + w + "</span></li>"; }).join("");
     $("hTrace").innerHTML = b.trace.map(function (t) { return "<li>" + WS.esc(t) + "</li>"; }).join("");
 

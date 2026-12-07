@@ -1,0 +1,16 @@
+# ============================================================
+# Pengaturan cache untuk pengembangan
+# ------------------------------------------------------------
+# Tanpa header ini Apache hanya mengirim ETag/Last-Modified,
+# sehingga browser boleh menyimpan HTML/CSS/JS lama dan baru
+# mengambil versi terbaru setelah halaman di-refresh.
+# Dengan "no-cache" browser tetap boleh menyimpan berkas, tetapi
+# selalu memeriksa ulang ke server sebelum memakainya (304/200),
+# jadi perubahan langsung terlihat saat berpindah halaman.
+# ============================================================
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|css|js|mjs|json|php)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

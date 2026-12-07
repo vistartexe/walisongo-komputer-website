@@ -85,7 +85,7 @@
     }).join("");
     host.innerHTML =
       '<div class="wrap wz-pwrap"><div class="wz-ptop"><b>Langkah ' + cur + " dari " + TOTAL + " <em>· " + STEPS[cur - 1].label + "</em></b>" +
-      '<span class="wz-pct" id="wzPct">' + pct + '% terisi</span></div>' +
+      '<span class="wz-pct" id="wzPct">' + pct + '% Terisi</span></div>' +
       '<div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progres kuesioner"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="wz-steps">' + items + "</ol></div>";
   }

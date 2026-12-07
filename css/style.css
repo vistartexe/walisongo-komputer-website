@@ -25,7 +25,7 @@ html {
 }
 
 body {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   color: var(--txt);
   background: #fff;
   line-height: 1.5;
@@ -129,7 +129,7 @@ nav a.on {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: 600 14.5px Inter;
+  font: 600 14.5px "Plus Jakarta Sans", system-ui, sans-serif;
   padding: 14px 26px;
   border-radius: 10px;
   border: 1px solid transparent;
@@ -231,7 +231,7 @@ header .btn {
   letter-spacing: -1.5px;
   color: #12361f;
   max-width: 760px;
-  margin: 32px 0 24px;
+  margin: 0 0 24px;
   font-weight: 600;
 }
 
@@ -841,7 +841,7 @@ body.pd-body {
   background: var(--bg1);
   border: 1px solid #cfe7d8;
   color: var(--g800);
-  font: 500 12.5px Inter;
+  font: 500 12.5px "Plus Jakarta Sans", system-ui, sans-serif;
   padding: 6px 14px;
   border-radius: 8px;
 }
@@ -1601,6 +1601,15 @@ body.pd-body {
   line-height: 1.5;
 }
 
+.hs-btn {
+  margin-top: 10px;
+}
+
+.hs-btn .btn {
+  width: 100%;
+  justify-content: center;
+}
+
 .hs-btns {
   display: grid;
   grid-template-columns: 100px 1fr;
@@ -1806,9 +1815,15 @@ body.pd-body {
   border: 1px solid var(--bd);
   border-radius: 18px;
   padding: 24px 26px 26px;
+  text-align: left;
 }
 
 .hs-up {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 0 0;
+  text-align: left;
   text-transform: uppercase;
   font-size: 11px;
   letter-spacing: 0.3px;
@@ -2239,7 +2254,7 @@ button.hs-soft {
   border: 0;
   outline: 0;
   background: transparent;
-  font: 400 14px Inter;
+  font: 400 14px "Plus Jakarta Sans", system-ui, sans-serif;
   color: #12361f;
 }
 
@@ -2263,7 +2278,7 @@ button.hs-soft {
 }
 
 .kt-chip {
-  font: 500 13px Inter;
+  font: 500 13px "Plus Jakarta Sans", system-ui, sans-serif;
   color: #2f3b34;
   background: #fff;
   border: 1px solid var(--bd);
@@ -2304,7 +2319,7 @@ button.hs-soft {
 }
 
 .kt-sort select {
-  font: 600 14px Inter;
+  font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif;
   color: #12361f;
   background: transparent;
   border: 0;
@@ -2440,7 +2455,7 @@ button.hs-soft {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 600 12.5px Inter;
+  font: 600 12.5px "Plus Jakarta Sans", system-ui, sans-serif;
   background: var(--g900);
   color: #fff;
   border: 1px solid var(--g900);
@@ -2568,7 +2583,7 @@ button.hs-soft {
   background: transparent;
   border: 0;
   color: #a9c9b8;
-  font: 500 12px Inter;
+  font: 500 12px "Plus Jakarta Sans", system-ui, sans-serif;
   cursor: pointer;
   text-decoration: underline;
   padding: 6px;
@@ -2600,18 +2615,6 @@ button.hs-soft {
   overflow: hidden;
   padding: 40px 36px 36px;
   margin-top: 16px;
-}
-
-.bk-hero::after {
-  content: "";
-  position: absolute;
-  right: -70px;
-  top: -70px;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d7f2e1 0%, rgba(215, 242, 225, 0) 70%);
-  pointer-events: none;
 }
 
 .bk-hero > * {
@@ -2911,7 +2914,7 @@ button.hs-soft {
 .bk-form input,
 .bk-form select,
 .bk-form textarea {
-  font: 400 13.5px Inter;
+  font: 400 13.5px "Plus Jakarta Sans", system-ui, sans-serif;
   color: #12361f;
   background: #fff;
   border: 1px solid #cfdad3;
